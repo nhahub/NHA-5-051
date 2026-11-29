@@ -1,0 +1,463 @@
+﻿version: 2
+
+models:
+  - name: tms_measurements
+    columns:
+      - name: raw_message_id
+        tests:
+          - not_null
+      - name: sensor_index
+        tests:
+          - not_null
+
+  - name: weather_measurements
+    columns:
+      - name: raw_message_id
+        tests:
+          - not_null
+      - name: sensor_index
+        tests:
+          - not_null
+
+  - name: maintenance_routes
+    columns:
+      - name: maintenance_id
+        tests:
+          - not_null
+          - unique
+
+  - name: traffic_roadworks
+    columns:
+      - name: situation_id
+        tests:
+          - not_null
+      - name: version
+        tests:
+          - not_null
+  - name: tms_sensors
+    columns:
+      - name: id
+        data_tests:
+          - not_null
+          - unique
+  - name: maintenance_tasks
+    columns:
+      - name: id
+        data_tests:
+          - not_null
+          - unique
+  - name: traffic_area_geometries
+    columns:
+      - name: location_code
+        data_tests:
+          - not_null
+          - unique
+  - name: traffic_locations
+    columns:
+      - name: location_code
+        data_tests:
+          - not_null
+          - unique
+  - name: traffic_location_types
+    columns:
+      - name: type_code
+        data_tests:
+          - not_null
+          - unique
+  - name: traffic_location_subtypes
+    columns:
+      - name: subtype_code
+        data_tests:
+          - not_null
+          - unique
+  - name: weather_stations
+    columns:
+      - name: id
+        data_tests:
+          - not_null
+          - unique
+  - name: weather_sensors
+    columns:
+      - name: id
+        data_tests:
+          - not_null
+          - unique
+  - name: traffic_announcements
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+  - name: datex2_record_details
+    columns:
+      - name: record_id
+        data_tests:
+          - not_null
+      - name: version
+        data_tests:
+          - not_null
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - record_id
+              - version
+
+  - name: datex2_situation_records
+    columns:
+      - name: record_id
+        data_tests:
+          - not_null
+      - name: version
+        data_tests:
+          - not_null
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - record_id
+              - version
+
+  - name: datex2_record_locations
+    columns:
+      - name: record_id
+        data_tests:
+          - not_null
+      - name: version
+        data_tests:
+          - not_null
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - record_id
+              - version
+
+  - name: maintenance_route_tasks
+    columns:
+      - name: maintenance_id
+        data_tests:
+          - not_null
+
+      - name: task_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - maintenance_id
+              - task_index
+
+  - name: roadwork_announcement_features
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: feature_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - feature_index
+
+  - name: roadwork_announcements
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+
+  - name: roadwork_phases
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: phase_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - phase_index
+  - name: roadwork_restrictions
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: phase_index
+        data_tests:
+          - not_null
+
+      - name: restriction_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - phase_index
+              - restriction_index
+
+  - name: roadwork_work_types
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: phase_index
+        data_tests:
+          - not_null
+
+      - name: work_type_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - phase_index
+              - work_type_index
+
+  - name: roadwork_working_hours
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: phase_index
+        data_tests:
+          - not_null
+
+      - name: working_hour_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - phase_index
+              - working_hour_index
+  
+  - name: tms_station_data
+    columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: traffic_announcement_details
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+  
+  - name: traffic_announcement_features
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: feature_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - feature_index
+
+  - name: variable_sign_codes
+    columns:
+      - name: code
+        data_tests:
+          - not_null
+          - unique
+
+  - name: variable_signs
+    columns:
+      - name: sign_id
+        data_tests:
+          - not_null
+
+      - name: data_updated_time
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - sign_id
+              - data_updated_time
+
+  - name: variable_sign_text_rows
+    columns:
+      - name: sign_id
+        data_tests:
+          - not_null
+
+      - name: data_updated_time
+        data_tests:
+          - not_null
+
+      - name: text_row_index
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - sign_id
+              - data_updated_time
+              - text_row_index
+  - name: weather_forecast_sections
+    columns:
+      - name: forecast_section_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: weather_forecasts_data
+    columns:
+      - name: forecast_section_id
+        data_tests:
+          - not_null
+
+      - name: forecast_time
+        data_tests:
+          - not_null
+
+      - name: snapshot_time
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - forecast_section_id
+              - forecast_time
+              - snapshot_time
+  - name: weather_station_data
+    columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+          - unique
+  

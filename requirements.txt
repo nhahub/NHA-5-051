@@ -1,0 +1,8 @@
+kafka-python==3.0.13
+psycopg[binary]==3.3.9
+requests==2.34.2
+xmltodict==1.0.4
+dbt-core==1.12.7
+dbt-postgres==1.11.0
+python-dotenv==1.0.1
+pyproj==3.8.0

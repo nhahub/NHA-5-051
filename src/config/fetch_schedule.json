@@ -1,0 +1,446 @@
+[
+    {
+        "api": "/api/counting-site/v2/directions",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/counting-site/v2/domains",
+        "subtype": null,
+        "recommended_interval": "PT5M",
+        "interval_seconds": 300
+    },
+    {
+        "api": "/api/counting-site/v2/sites",
+        "subtype": null,
+        "recommended_interval": "PT5M",
+        "interval_seconds": 300
+    },
+    {
+        "api": "/api/counting-site/v2/travel-modes",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/counting-site/v2/values",
+        "subtype": null,
+        "recommended_interval": "PT5M",
+        "interval_seconds": 300
+    },
+    {
+        "api": "/api/maintenance/v1/tracking/domains",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/maintenance/v1/tracking/routes",
+        "subtype": "paikannin-kuopio",
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/maintenance/v1/tracking/routes",
+        "subtype": "state-roads",
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/maintenance/v1/tracking/routes/latest",
+        "subtype": "paikannin-kuopio",
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/maintenance/v1/tracking/routes/latest",
+        "subtype": "state-roads",
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/maintenance/v1/tracking/tasks",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/tms/v1/sensors",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/tms/v1/stations",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/tms/v1/stations/data",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/tms/v1/stations/data/datex2",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/tms/v1/stations/data/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/tms/v1/stations/data/datex2.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/tms/v1/stations/datex2",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/tms/v1/stations/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/tms/v1/stations/datex2.xml",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/tms/v1/stations/sensor-constants",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/traffic-message/v/area-geometries",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/traffic-message/v1/locations",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/traffic-message/v1/locations/types",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/traffic-message/v1/locations/versions",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/traffic-message/v1/messages",
+        "subtype": "TRAFFIC_ANNOUNCEMENT",
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v1/messages",
+        "subtype": "EXEMPTED_TRANSPORT",
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v1/messages",
+        "subtype": "WEIGHT_RESTRICTION",
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v1/messages",
+        "subtype": "ROAD_WORK",
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/area-geometries",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/traffic-message/v2/exempted-transports",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/exempted-transports/datex2-3.5.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/exempted-transports/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/locations",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/traffic-message/v2/locations/types",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/traffic-message/v2/locations/versions",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/traffic-message/v2/roadworks",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/roadworks/datex2-3.5.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/roadworks/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/traffic-announcements",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/traffic-announcements/datex2-3.5.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/traffic-announcements/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/traffic-data/datex2-3.5.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/traffic-data/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/weight-restrictions",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/weight-restrictions/datex2-3.5.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/traffic-message/v2/weight-restrictions/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/variable-sign/v1/controllers/datex2-3.5.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/variable-sign/v1/controllers/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/variable-sign/v1/signs",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/variable-sign/v1/signs.datex2",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/variable-sign/v1/signs/code-descriptions",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/variable-sign/v1/signs/datex2-3.5.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/variable-sign/v1/signs/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/variable-sign/v1/statuses/datex2-3.5.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/variable-sign/v1/statuses/datex2-3.7.xml",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/weather/v1/forecast-sections",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/weather/v1/forecast-sections-simple",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/weather/v1/forecast-sections-simple/forecasts",
+        "subtype": null,
+        "recommended_interval": "PT5M",
+        "interval_seconds": 300
+    },
+    {
+        "api": "/api/weather/v1/forecast-sections/forecasts",
+        "subtype": null,
+        "recommended_interval": "PT5M",
+        "interval_seconds": 300
+    },
+    {
+        "api": "/api/weather/v1/sensors",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/weather/v1/stations",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/weather/v1/stations/data",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/weather/v2/forecast-sections",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/weather/v2/forecast-sections-simple",
+        "subtype": null,
+        "recommended_interval": "P1D",
+        "interval_seconds": 86400
+    },
+    {
+        "api": "/api/weather/v2/forecast-sections-simple/forecasts",
+        "subtype": null,
+        "recommended_interval": "PT5M",
+        "interval_seconds": 300
+    },
+    {
+        "api": "/api/weather/v2/forecast-sections/forecasts",
+        "subtype": null,
+        "recommended_interval": "PT5M",
+        "interval_seconds": 300
+    },
+    {
+        "api": "/api/weather/v2/sensors",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/weather/v2/stations",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/weather/v2/stations/data",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/weathercam/v1/publicities/changes",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/weathercam/v1/stations",
+        "subtype": null,
+        "recommended_interval": "PT1H",
+        "interval_seconds": 3600
+    },
+    {
+        "api": "/api/weathercam/v1/stations/data",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    },
+    {
+        "api": "/api/weathercam/v1/stations/history",
+        "subtype": null,
+        "recommended_interval": "PT1M",
+        "interval_seconds": 60
+    }
+]

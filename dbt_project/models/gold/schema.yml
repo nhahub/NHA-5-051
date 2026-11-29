@@ -1,0 +1,728 @@
+version: 2
+
+models:
+  - name: fact_tms_measurements
+    description: >
+      Fact table containing TMS traffic sensor measurements.
+      One row per station, sensor, and measurement timestamp.
+
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: station_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_station')
+                field: station_key
+              config:
+                where: "station_key IS NOT NULL"
+
+      - name: sensor_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_tms_sensor')
+                field: sensor_key
+
+      - name: measured_time
+        data_tests:
+          - not_null
+
+      - name: value
+        data_tests:
+          - not_null
+
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
+      - name: fetched_at
+        data_tests:
+          - not_null
+          
+  - name: fact_weather_measurements
+    description: >
+      Fact table containing actual weather sensor measurements.
+      One row per weather station, sensor, and measurement timestamp.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - weather_station_key
+              - sensor_key
+              - measured_time
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: weather_station_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_weather_station')
+                field: weather_station_key
+
+      - name: sensor_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_weather_sensor')
+                field: sensor_key
+
+      - name: measured_time
+        data_tests:
+          - not_null
+
+      - name: value
+        data_tests:
+          - not_null
+
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
+      - name: fetched_at
+        data_tests:
+          - not_null
+
+  - name: fact_maintenance_routes
+    description: >
+      Fact table containing maintenance route information.
+    columns:
+      - name: maintenance_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: created_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: task_time
+        data_tests:
+              - not_null
+
+      - name: created_time
+        data_tests:
+          - not_null
+
+      - name: longitude
+        data_tests:
+          - not_null
+
+      - name: latitude
+        data_tests:
+          - not_null
+
+      - name: altitude
+        data_tests:
+          - not_null
+
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
+      - name: first_seen_at
+        data_tests:
+              - not_null
+
+      - name: last_seen_at
+        data_tests:
+          - not_null
+
+      - name: fetch_count
+        data_tests:
+          - not_null
+  
+  - name: bridge_roadwork_phase_work_types
+    description: "Bridge connecting roadwork phases to their work types with Finnish and English descriptions."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - phase_index
+              - work_type_index
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: phase_index
+        data_tests:
+          - not_null
+
+      - name: work_type_index
+        data_tests:
+          - not_null
+  
+  - name: fact_roadwork_phases
+    description: "Fact table containing one row per roadwork phase, including phase details, announcement information, timestamps, location attributes, and date dimension keys."
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - phase_index
+
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: phase_index
+        data_tests:
+          - not_null
+
+      - name: phase_start_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: phase_end_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: announcement_start_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: announcement_end_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: severity
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - high
+                  - highest
+                  - low
+
+      - name: phase_id
+        data_tests:
+          - not_null
+
+      - name: start_time
+        data_tests:
+          - not_null
+
+      - name: end_time
+        data_tests:
+          - not_null
+
+      - name: restrictions_liftable
+        data_tests:
+          - not_null
+  - name: fact_roadwork_restrictions
+    description: "Fact table containing one row per roadwork restriction within a roadwork phase."
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - phase_index
+              - restriction_index
+
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: phase_index
+        data_tests:
+          - not_null
+
+      - name: restriction_index
+        data_tests:
+          - not_null
+
+      - name: restriction_type
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_roadwork_restriction')
+                field: restriction_type
+
+      - name: restriction_name
+        data_tests:
+          - not_null
+  
+  - name: fact_roadwork_working_hours
+    description: "Fact table containing one row per working-hour schedule within a roadwork phase."
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - phase_index
+              - working_hour_index
+
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: phase_index
+        data_tests:
+          - not_null
+
+      - name: working_hour_index
+        data_tests:
+          - not_null
+
+      - name: weekday
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Monday
+                  - Tuesday
+                  - Wednesday
+                  - Thursday
+                  - Friday
+                  - Saturday
+                  - Sunday
+
+      - name: start_time
+        data_tests:
+          - not_null
+
+      - name: end_time
+        data_tests:
+          - not_null
+
+      - name: phase_id
+        data_tests:
+          - not_null
+
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
+      - name: fetched_at
+        data_tests:
+          - not_null
+  - name: fact_weather_forecasts_data
+    description: "Fact table containing weather forecasts and observations across forecast sections and snapshots."
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - forecast_section_key
+              - forecast_time
+              - forecast_type
+              - snapshot_time
+
+    columns:
+      - name: forecast_section_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_weather_forecast_section')
+                field: forecast_section_key
+
+      - name: forecast_time
+        data_tests:
+          - not_null
+
+      - name: snapshot_time
+        data_tests:
+          - not_null
+
+      - name: forecast_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: snapshot_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: forecast_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - FORECAST
+                  - OBSERVATION
+
+      - name: raw_message_id
+        data_tests:
+          - not_null
+  - name: fact_variable_signs
+    description: >
+      Historical snapshots of variable signs.
+      Each row represents one sign at one snapshot timestamp.
+
+    columns:
+      - name: variable_sign_key
+        data_tests:
+          - not_null
+
+      - name: data_updated_time
+        data_tests:
+          - not_null
+
+      - name: snapshot_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
+      - name: first_seen_at
+        data_tests:
+          - not_null
+
+      - name: last_seen_at
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - variable_sign_key
+              - data_updated_time
+  
+  - name: fact_variable_sign_text
+    description: >
+      Historical text rows displayed by variable signs.
+      Each row represents one text row on one sign at one snapshot.
+
+    columns:
+      - name: variable_sign_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_variable_sign')
+                field: variable_sign_key
+
+      - name: data_updated_time
+        data_tests:
+          - not_null
+
+      - name: snapshot_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: screen
+        data_tests:
+          - not_null
+
+      - name: row_number
+        data_tests:
+          - not_null
+
+      - name: text_row_index
+        data_tests:
+          - not_null
+
+      - name: text
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - variable_sign_key
+              - data_updated_time
+              - screen
+              - row_number
+              - text_row_index
+
+  - name: int_variable_sign_message_classification
+    description: >
+      Analytical classification and English translation of historical
+      variable sign messages.
+    columns:
+      - name: variable_sign_key
+        data_tests:
+        - not_null
+        - relationships:
+            arguments:
+              to: ref('dim_variable_sign')
+              field: variable_sign_key
+
+      - name: data_updated_time
+        data_tests:
+        - not_null
+
+      - name: snapshot_date_key
+        data_tests:
+        - not_null
+        - relationships:
+            arguments:
+              to: ref('dim_date')
+              field: date_key
+
+      - name: original_text
+        data_tests:
+        - not_null
+
+      - name: english_translation
+        data_tests:
+        - not_null
+
+      - name: main_category
+        data_tests:
+        - not_null
+
+      - name: subcategory
+        data_tests:
+        - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+             - variable_sign_key
+             - data_updated_time
+             - screen
+             - row_number
+             - text_row_index
+  
+  - name: fact_datex2_records
+    description: "DATEX II situation records combined with their classification details."
+    columns:
+      - name: record_id
+        tests:
+          - not_null
+
+      - name: version
+        tests:
+          - not_null
+
+      - name: raw_message_id
+        tests:
+          - not_null
+
+      - name: record_type
+        tests:
+          - not_null
+
+      - name: creation_date_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: version_date_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: start_date_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: end_date_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - record_id
+              - version
+  
+  - name: fact_traffic_announcements
+    description: >
+      Fact table containing traffic announcements.
+      One row per situation and version.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+  - name: fact_traffic_announcement_details
+    description: >
+      Fact table containing detailed information for each traffic announcement.
+      One row per situation, version, and announcement index.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+  - name: bridge_traffic_announcement_features
+    description: >
+      Bridge table containing features associated with traffic announcement details.
+      One row per situation, version, announcement, and feature index.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - situation_id
+              - version
+              - announcement_index
+              - feature_index
+
+    columns:
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: feature_index
+        data_tests:
+          - not_null

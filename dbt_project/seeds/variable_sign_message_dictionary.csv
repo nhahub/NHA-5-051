@@ -1,0 +1,109 @@
+﻿original_text,english_translation,main_category,subcategory
+ONNETTOMUUS,Accident,INCIDENT,ACCIDENT
+ILMA +2 °C,Air temperature +2 °C,WEATHER,AIR_TEMPERATURE
+ILMA +5 °C LUFT,Air temperature +5 °C,WEATHER,AIR_TEMPERATURE
+ILMA -1 °C,Air temperature -1 °C,WEATHER,AIR_TEMPERATURE
+ILMA +4 °C LUFT,Air temperature +4 °C,WEATHER,AIR_TEMPERATURE
+ILMA +3 °C,Air temperature +3 °C,WEATHER,AIR_TEMPERATURE
+ILMA -1 °C LUFT,Air temperature -1 °C,WEATHER,AIR_TEMPERATURE
+ILMA -0 °C,Air temperature 0 °C,WEATHER,AIR_TEMPERATURE
+ILMA -2 °C,Air temperature -2 °C,WEATHER,AIR_TEMPERATURE
+ILMA +4 °C,Air temperature +4 °C,WEATHER,AIR_TEMPERATURE
+ILMA -2 °C LUFT,Air temperature -2 °C,WEATHER,AIR_TEMPERATURE
+ILMA +5 °C,Air temperature +5 °C,WEATHER,AIR_TEMPERATURE
+ILMA +2 °C LUFT AIR,Air temperature +2 °C,WEATHER,AIR_TEMPERATURE
+ILMA +1 °C,Air temperature +1 °C,WEATHER,AIR_TEMPERATURE
+ILMA +3 Â°C,Air temperature +3 °C,WEATHER,AIR_TEMPERATURE
+ILMA -2 °C LUFT AIR,Air temperature -2 °C,WEATHER,AIR_TEMPERATURE
+ILMA +0 °C,Air temperature 0 °C,WEATHER,AIR_TEMPERATURE
+ILMA +3 °C LUFT AIR,Air temperature +3 °C,WEATHER,AIR_TEMPERATURE
+ILMA -0 °C LUFT,Air temperature 0 °C,WEATHER,AIR_TEMPERATURE
+ILMA +0 °C LUFT,Air temperature 0 °C,WEATHER,AIR_TEMPERATURE
+ILMA -1 Â°C,Air temperature -1 °C,WEATHER,AIR_TEMPERATURE
+ILMA -1 °C LUFT AIR,Air temperature -1 °C,WEATHER,AIR_TEMPERATURE
+ILMA +1 °C LUFT,Air temperature +1 °C,WEATHER,AIR_TEMPERATURE
+ILMA -3 °C LUFT AIR,Air temperature -3 °C,WEATHER,AIR_TEMPERATURE
+ILMA -4 °C,Air temperature -4 °C,WEATHER,AIR_TEMPERATURE
+ILMA +4 °C LUFT AIR,Air temperature +4 °C,WEATHER,AIR_TEMPERATURE
+ILMA +3 °C LUFT,Air temperature +3 °C,WEATHER,AIR_TEMPERATURE
+ILMA +0 Â°C,Air temperature 0 °C,WEATHER,AIR_TEMPERATURE
+ILMA -6 °C,Air temperature -6 °C,WEATHER,AIR_TEMPERATURE
+ILMA +6 °C LUFT,Air temperature +6 °C,WEATHER,AIR_TEMPERATURE
+ILMA +2 Â°C,Air temperature +2 °C,WEATHER,AIR_TEMPERATURE
+ILMA -3 °C,Air temperature -3 °C,WEATHER,AIR_TEMPERATURE
+TUNNELN STÄNGD,Tunnel closed,ROAD_CLOSURE,CLOSURE
+TUNNELI SULJETTU,Tunnel closed,ROAD_CLOSURE,CLOSURE
+VIIVYTYS FÖRDRÖJNING,Delay,TRAFFIC,DELAY
+HUONO AJOKELI,Poor driving conditions,ROAD_CONDITION,DRIVING_CONDITION
+KUNNOSSAPITOTYÖ,Maintenance work,ROAD_WORKS,MAINTENANCE
+UNDERHÅLLSARBETE,Maintenance work,ROAD_WORKS,MAINTENANCE
+SILTATYÖ,Bridge work,ROAD_WORKS,MAINTENANCE
+KUNNOSSAPITOTYÃ,Maintenance work,ROAD_WORKS,MAINTENANCE
+TIE +4 °C VÄG,Road temperature +4 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -2 °C,Road temperature -2 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +1 °C,Road temperature +1 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +0 °C,Road temperature 0 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -2 °C VÄG,Road temperature -2 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +3 °C,Road temperature +3 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -1 °C VÄG,Road temperature -1 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +2 °C,Road temperature +2 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +4 °C,Road temperature +4 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -3 °C,Road temperature -3 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +3 °C VÄG ROAD,Road temperature +3 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -4 °C VÄG ROAD,Road temperature -4 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -1 °C,Road temperature -1 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +5 °C,Road temperature +5 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +2 Â°C,Road temperature +2 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +2 °C VÄG ROAD,Road temperature +2 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -0 °C,Road temperature 0 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -0 °C VÄG,Road temperature 0 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +5 °C VÄG,Road temperature +5 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +3 °C VÄG,Road temperature +3 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -4 °C,Road temperature -4 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -0 Â°C,Road temperature 0 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -3 °C VÄG ROAD,Road temperature -3 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +3 Â°C,Road temperature +3 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -1 Â°C,Road temperature -1 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +1 °C VÄG,Road temperature +1 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -7 °C,Road temperature -7 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -3 °C VÄG,Road temperature -3 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -5 °C,Road temperature -5 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE +1 Â°C,Road temperature +1 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -12 °C,Road temperature -12 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -5 °C VÄG ROAD,Road temperature -5 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+TIE -9 °C,Road temperature -9 °C,ROAD_CONDITION,ROAD_TEMPERATURE
+KIERTOTIE OMVÄG,Detour,TRAFFIC_GUIDANCE,TRAFFIC_GUIDANCE
+AJA OIKEALLA,Keep right,TRAFFIC_GUIDANCE,TRAFFIC_GUIDANCE
+KEHÄ I RING via [tie_3] +0 min,Ring Road I via [tie_3]: +0 min,TRAFFIC,TRAVEL_TIME
+[tie_4] +0 min  [tie_7] +0 min,[tie_4]: +0 min; [tie_7]: +0 min,TRAFFIC,TRAVEL_TIME
+[tie_3] +0 min  [tie_7] +1 min,[tie_3]: +0 min; [tie_7]: +1 min,TRAFFIC,TRAVEL_TIME
+KEHÄ I RING via [tie_4] +0 min,Ring Road I via [tie_4]: +0 min,TRAFFIC,TRAVEL_TIME
+KEHÄ I RING via [tie_45] +0 min,Ring Road I via [tie_45]: +0 min,TRAFFIC,TRAVEL_TIME
+[tie_3] +0 min  [tie_7] +0 min,[tie_3]: +0 min; [tie_7]: +0 min,TRAFFIC,TRAVEL_TIME
+KEHÄ I RING via [tie_3] +1 min,Ring Road I via [tie_3]: +1 min,TRAFFIC,TRAVEL_TIME
+[tie_1] +0 min,[tie_1]: +0 min,TRAFFIC,TRAVEL_TIME
+[tie_4] +0 min  [tie_1] +1 min,[tie_4]: +0 min; [tie_1]: +1 min,TRAFFIC,TRAVEL_TIME
+KEHÄ I RING via [tie_7] +1 min,Ring Road I via [tie_7]: +1 min,TRAFFIC,TRAVEL_TIME
+KEHÄ I RING via [tie_45] +1 min,Ring Road I via [tie_45]: +1 min,TRAFFIC,TRAVEL_TIME
+KEHÄ I RING via [tie_4] +1 min,Ring Road I via [tie_4]: +1 min,TRAFFIC,TRAVEL_TIME
+[tie_3] +0 min  [tie_7] +4 min,[tie_3]: +0 min; [tie_7]: +4 min,TRAFFIC,TRAVEL_TIME
+[tie_4] +0 min  [tie_7] +1 min,[tie_4]: +0 min; [tie_7]: +1 min,TRAFFIC,TRAVEL_TIME
+[tie_4] +4 min  [tie_7] +4 min,[tie_4]: +4 min; [tie_7]: +4 min,TRAFFIC,TRAVEL_TIME
+KEHÄ I RING via [tie_3] +4 min,Ring Road I via [tie_3]: +4 min,TRAFFIC,TRAVEL_TIME
+[tie_3] +0 min  [tie_1] +0 min,[tie_3]: +0 min; [tie_1]: +0 min,TRAFFIC,TRAVEL_TIME
+[tie_3] +1 min  [tie_7] +4 min,[tie_3]: +1 min; [tie_7]: +4 min,TRAFFIC,TRAVEL_TIME
+[tie_3] +3 min  [tie_1] +5 min,[tie_3]: +3 min; [tie_1]: +5 min,TRAFFIC,TRAVEL_TIME
+[tie_3] +4 min  [tie_1] +6 min,[tie_3]: +4 min; [tie_1]: +6 min,TRAFFIC,TRAVEL_TIME
+[tie_4] +0 min  [tie_1] +5 min,[tie_4]: +0 min; [tie_1]: +5 min,TRAFFIC,TRAVEL_TIME
+[tie_4] +0 min  [tie_1] +7 min,[tie_4]: +0 min; [tie_1]: +7 min,TRAFFIC,TRAVEL_TIME
+[tie_4] +1 min  [tie_7] +1 min,[tie_4]: +1 min; [tie_7]: +1 min,TRAFFIC,TRAVEL_TIME
+TIE 4 ISKO,Road 4 – Isko (location reference for an accident message),INCIDENT,INCIDENT_LOCATION
+VIND,Wind,WEATHER,WIND_SPEED
+TUULI,Wind,WEATHER,WIND_SPEED
+TUULI 10 m/s,Wind speed 10 m/s,WEATHER,WIND_SPEED
+5 m/s,Wind speed 5 m/s,WEATHER,WIND_SPEED
+TUULI 17 m/s,Wind speed 17 m/s,WEATHER,WIND_SPEED
+20 m/s,Wind speed 20 m/s,WEATHER,WIND_SPEED
+3 m/s,Wind speed 3 m/s,WEATHER,WIND_SPEED
+23 m/s,Wind speed 23 m/s,WEATHER,WIND_SPEED
+7 m/s,Wind speed 7 m/s,WEATHER,WIND_SPEED

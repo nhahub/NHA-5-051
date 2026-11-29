@@ -1,0 +1,116 @@
+﻿description,description_en
+"DSC-anturin status, kymppiarvojen kertoma tilatieto",DSC sensor status indicated by the tens digit
+"DSC-anturin status, ykkösten arvojen kertoma tilatieto",DSC sensor status indicated by the ones digit
+Ilman- ja kastepistelämpötilojen välinen ero (ilma - kastepiste),Difference between air temperature and dew point (air - dew point)
+Ilman lämpötila n. 4 metrin korkeudelta,Air temperature at approximately 4 metres height
+Ilman lämpötilan muutos ajan suhteen (10 min),Change in air temperature over time (10 minutes)
+Ilman maksimilämpötila liukuvan 24 tunnin aikana (XML-keruu),Maximum air temperature over a rolling 24-hour period (XML collection)
+Ilman minimilämpötila  liukuvan 24 tunnin aikana (XML-keruu),Minimum air temperature over a rolling 24-hour period (XML collection)
+Ilmanpaineen muutos 3 tunnin aikana,Change in air pressure over 3 hours
+"Ilmanpaine, muutettu merenpinnan tasoon.",Air pressure reduced to sea level
+Ilman suhteellinen kosteus,Relative air humidity
+Jään määrä tienpinnalla DSC-anturilta 1,Amount of ice on the road surface from DSC sensor 1
+Jään määrä tienpinnalla DSC-anturilta 2,Amount of ice on the road surface from DSC sensor 2
+Jäätaajuus tienpinta-anturilta 1.,Ice frequency from road surface sensor 1
+Jäätaajuus tienpinta-anturilta 2.,Ice frequency from road surface sensor 2
+Jäätaajuus tienpinta-anturilta 3.,Ice frequency from road surface sensor 3
+Jäätaajuus tienpinta-anturilta 4.,Ice frequency from road surface sensor 4
+Johtavuus tienpinta-anturilta 1.,Conductivity from road surface sensor 1
+Johtavuus tienpinta-anturilta 2.,Conductivity from road surface sensor 2
+Johtavuus tienpinta-anturilta 3.,Conductivity from road surface sensor 3
+Johtavuus tienpinta-anturilta 4.,Conductivity from road surface sensor 4
+Keskimääräinen tuulensuunta 10 minuutin ajalta,Average wind direction over 10 minutes
+"Lämpötila, jonka yläpuolella tiellä olevan kosteuden ei pitäisi varmasti jäätyä",Temperature above which moisture on the road should definitely not freeze
+"Lämpötila, jossa ilman suhteellinen kosteus on 100% ilman nykyisellä vesimäärällä (g/m3)",Temperature at which relative air humidity is 100% at the current water vapour content (g/m³)
+Lumen määrä tienpinnalla DSC-anturilta,Amount of snow on the road surface from the DSC sensor
+Lumikerroksen paksuus keskemmällä tietä,Snow layer depth near the middle of the road
+Lumikerroksen paksuus tiellä keskimäärin,Average snow layer depth on the road
+Lumikerroksen paksuus tien ajouran kohdalla,Snow layer depth in the wheel track
+Lumikerroksen paksuus tien reunaviivan kohdilla,Snow layer depth near the road edge line
+Maan lämpötila n. 4-7 cm:n syvyydestä (riippuen kuinka paljon anturi on kulunut)tieanturi 1:lta,"Soil temperature at approximately 4–7 cm depth (depending on sensor wear), from road sensor 1"
+Maan lämpötila n. 4-7 cm:n syvyydestä (riippuen kuinka paljon anturi on kulunut) tieanturi 2:lta,"Soil temperature at approximately 4–7 cm depth (depending on sensor wear), from road sensor 2"
+Maan lämpötila n. 4-7 cm:n syvyydestä (riippuen kuinka paljon anturi on kulunut)tieanturi 3:lta,"Soil temperature at approximately 4–7 cm depth (depending on sensor wear), from road sensor 3"
+Maan lämpötila n. 4-7 cm:n syvyydestä (riippuen kuinka paljon anturi on kulunut)tieanturi 4:lta,"Soil temperature at approximately 4–7 cm depth (depending on sensor wear), from road sensor 4"
+Näkyvyys DSC -anturilta,Visibility measured by the DSC sensor
+Näkyvyys PWD-sääanturilta mitattuna kilometreissä,"Visibility measured by the PWD weather sensor, in kilometres"
+Näkyvyys PWD-sääanturilta mitattuna metreissä,"Visibility measured by the PWD weather sensor, in metres"
+Onko antureissa vikaa ?,Are there any sensor faults?
+"Onko aurinko ylhäällä vai alhaalla? Kulmana -0,833°",Is the sun above or below the horizon? Solar elevation angle: -0.833°
+"Onko valoisaa? Aurinko ylempänä kuin -6° = ns. ""Porvarillinen hämärä"".",Is it light? The sun is above -6° (civil twilight)
+Optisen DSC-kelianturin 1. päättelemä keliluokka,Road condition class inferred by optical DSC road sensor 1
+Optisen DSC-kelianturin 1. päättelemä varoitustaso,Warning level inferred by optical DSC road sensor 1
+Optisen DSC-kelianturin 2. päättelemä keliluokka,Road condition class inferred by optical DSC road sensor 2
+Optisen DSC-kelianturin 2. päättelemä varoitustaso,Warning level inferred by optical DSC road sensor 2
+"Pienemmän kuidun vaste, tieanturi 1","Response of the smaller fibre, road sensor 1"
+"Pienemmän kuidun vaste, tieanturi 2","Response of the smaller fibre, road sensor 2"
+"Pienemmän kuidun vaste, tieanturi 3","Response of the smaller fibre, road sensor 3"
+"Pienemmän kuidun vaste, tieanturi 4","Response of the smaller fibre, road sensor 4"
+Pintasignaali tienpinta-anturilta 1.,Surface signal from road surface sensor 1
+Pintasignaali tienpinta-anturilta 2.,Surface signal from road surface sensor 2
+Pintasignaali tienpinta-anturilta 3.,Surface signal from road surface sensor 3
+Pintasignaali tienpinta-anturilta 4.,Surface signal from road surface sensor 4
+PWD näkyvyysanturin tila,PWD visibility sensor status
+"PWD:n ""likaisuusarvoja""",PWD sensor contamination values
+PWD:n tila,PWD sensor status
+PWD sääanturin ilmoittama vallitseva sää WMO-luokiteltuna,"Current weather reported by the PWD weather sensor, classified according to WMO"
+PWD sade-/näkyvyysanturin Hardware_Status.,Hardware status of the PWD precipitation/visibility sensor
+Sadesumma liukuvana edellinen 24h,Precipitation total over the previous rolling 24 hours
+Sadesumma: nollataan aamulla kello 6.00,Precipitation total; reset at 6:00 a.m.
+Sadetila ja pilvisyys aseman statuksesta,Precipitation state and cloudiness from the station status
+Sataa,Precipitating
+Sataako ja miten paljon. Mitattu viimeisen 30 sekunnin ajanjaksolta.,Whether it is raining and how much; measured over the last 30 seconds
+Sateen olomuoto PWD -sade ja näkyvyysanturilta,Precipitation type from the PWD precipitation and visibility sensor
+Sateen voimakkuus: muutettu tuntisateeksi. Viimeisen 30 sekunnin ajalta liukuva keskiarvo.,Precipitation intensity converted to an hourly rate; rolling average over the last 30 seconds
+"Status1 asemalta: hälytys, sade, keli","Station status 1: alarm, precipitation, road condition"
+"Status1 DSC-anturilta: hälytys, keli","DSC sensor status 1: alarm, road condition"
+"Status2 asemalta: hälytys, sade, keli","Station status 2: alarm, precipitation, road condition"
+"Status2 DSC-anturilta: hälytys, keli","DSC sensor status 2: alarm, road condition"
+"Suuremman kuidun vaste, tieanturi 1","Response of the larger fibre, road sensor 1"
+"Suuremman kuidun vaste, tieanturi 2","Response of the larger fibre, road sensor 2"
+"Suuremman kuidun vaste, tieanturi 3","Response of the larger fibre, road sensor 3"
+"Suuremman kuidun vaste, tieanturi 4","Response of the larger fibre, road sensor 4"
+Tien pinnalla olevan kosteuden määrä (mm) tienpinta-anturilla 3,"Amount of moisture on the road surface (mm), road surface sensor 3"
+Tien pinnalla olevan kosteuden määrä (mm) tienpinta-anturilla 4,"Amount of moisture on the road surface (mm), road surface sensor 4"
+Tienpinnalla olevan kosteuden määrä (mm) tienpinta-anturilla 1,"Amount of moisture on the road surface (mm), road surface sensor 1"
+Tienpinnalla olevan kosteuden määrä (mm) tienpinta-anturilla 2,"Amount of moisture on the road surface (mm), road surface sensor 2"
+Tienpinnalla olevan kosteuden/veden jäätymislämpötila ant. 1.,"Freezing temperature of moisture/water on the road surface, sensor 1"
+Tienpinnalla olevan kosteuden/veden jäätymislämpötila ant. 2.,"Freezing temperature of moisture/water on the road surface, sensor 2"
+Tienpinnalla olevan kosteuden/veden jäätymislämpötila ant. 3.,"Freezing temperature of moisture/water on the road surface, sensor 3"
+Tienpinnalla olevan kosteuden/veden jäätymislämpötila ant. 4.,"Freezing temperature of moisture/water on the road surface, sensor 4"
+Tienpinnalla olevan suolan määrä (g/m2) tienpinta-anturilla 1,"Amount of salt on the road surface (g/m²), road surface sensor 1"
+Tienpinnalla olevan suolan määrä (g/m2) tienpinta-anturilla 2,"Amount of salt on the road surface (g/m²), road surface sensor 2"
+Tienpinnalla olevan suolan määrä (g/m2) tienpinta-anturilla 3,"Amount of salt on the road surface (g/m²), road surface sensor 3"
+Tienpinnalla olevan suolan määrä (g/m2) tienpinta-anturilla 4,"Amount of salt on the road surface (g/m²), road surface sensor 4"
+Tienpinnalla olevan suolan väkevyys (g/l=g/dm3) tienpinta-anturilla 1,"Salt concentration on the road surface (g/L = g/dm³), road surface sensor 1"
+Tienpinnalla olevan suolan väkevyys (g/l=g/dm3) tienpinta-anturilla 2,"Salt concentration on the road surface (g/L = g/dm³), road surface sensor 2"
+Tienpinnalla olevan suolan väkevyys (g/l) tienpinta-anturilla 3,"Salt concentration on the road surface (g/L), road surface sensor 3"
+Tienpinnalla olevan suolan väkevyys (g/l) tienpinta-anturilla 4,"Salt concentration on the road surface (g/L), road surface sensor 4"
+Tienpinnan lämpötilan muutos tieanturilta 1 mitattuna,Change in road surface temperature measured by road sensor 1
+Tienpinnan lämpötilan muutos tieanturilta 2 mitattuna,Change in road surface temperature measured by road sensor 2
+Tienpinnan lämpötilan muutos tieanturilta 3 mitattuna,Change in road surface temperature measured by road sensor 3
+Tienpinnan lämpötilan muutos tieanturilta 4 mitattuna,Change in road surface temperature measured by road sensor 4
+Tienpinnan lämpötila optiselta DST111-anturilta,Road surface temperature from the optical DST111 sensor
+Tienpinnan lämpötila tieanturi 1:llä mitattuna,Road surface temperature measured by road sensor 1
+Tienpinnan lämpötila tieanturi 2:lla mitattuna,Road surface temperature measured by road sensor 2
+Tienpinnan lämpötila tieanturi 3:lta,Road surface temperature from road sensor 3
+Tienpinnan lampotila tieanturi 4:ssd,Road surface temperature from road sensor 4
+Tienpinnan laskennallinen kitka DSC-anturista 1.,Calculated road surface friction from DSC sensor 1
+Tienpinnan laskennallinen kitka DSC-anturista 1. Pelkkä lukuarvo!,Calculated road surface friction from DSC sensor 1; numeric value only
+Tienpinnan laskennallinen kitka DSC-anturista 2.,Calculated road surface friction from DSC sensor 2
+Tienpinnan laskennallinen kitka toisesta DSC-anturista 2. Pelkkä lukuarvo!,Calculated road surface friction from the second DSC sensor 2; numeric value only
+Tienpinta- ja kastepistelämpötilojen välinen ero (tienpinta - kastepiste),Difference between road surface temperature and dew point (road surface - dew point)
+Tienpinta- ja kastepistelämpötilojen välinen ero (tienpinta - kastepiste) Tie2 anturilta,"Difference between road surface temperature and dew point (road surface - dew point), road sensor 2"
+"Tienrungon lampotila, jos on lisa-antureita","Road structure temperature, if additional sensors are installed"
+Tien rungon lämpötila n. 30 cm:n syvyydeltä,Road structure temperature at approximately 30 cm depth
+Tiesääaseman päättelemä keliluokka 1. anturilta,Road condition class inferred by road weather station sensor 1
+Tiesääaseman päättelemä keliluokka 2. anturilta,Road condition class inferred by road weather station sensor 2
+Tiesääaseman päättelemä keliluokka 3. anturilta,Road condition class inferred by road weather station sensor 3
+Tiesääaseman päättelemä keliluokka 4. anturilta,Road condition class inferred by road weather station sensor 4
+Tiesääaseman päättelemä varoitustaso 1. anturilta,Warning level inferred by road weather station sensor 1
+Tiesääaseman päättelemä varoitustaso 2. anturilta,Warning level inferred by road weather station sensor 2
+Tiesääaseman päättelemä varoitustaso 3. anturilta,Warning level inferred by road weather station sensor 3
+Tiesääaseman päättelemä varoitustaso 4. anturilta,Warning level inferred by road weather station sensor 4
+Tuulen keskinopeus 10 minuutin ajalta                           ,Average wind speed over 10 minutes
+Tuulen maksiminopeus 10 minuutin ajalta,Maximum wind speed over 10 minutes
+Veden määrä tienpinnalla DSC-anturilta 1,Amount of water on the road surface from DSC sensor 1
+Veden määrä tienpinnalla DSC-anturilta 2,Amount of water on the road surface from DSC sensor 2

@@ -1,0 +1,119 @@
+﻿index,work_type,description_fi,description_en,occurrences
+0,blasting work,Räjäytystyö,Blasting work,26
+1,bridge,Siltatyö,Bridge work,83
+2,buried cables,Kaapelityö,Cable work,214
+3,crash barrier,Kaidetyö,Crash barrier work,20
+4,culvert replacement,Rummunvaihto,Culvert replacement,8
+5,finishing work,Viimeistely,Finishing work,9
+6,junction,Liittymä- ja kaistajärjestely,Junction and lane arrangement,25
+7,level crossing,Tasoristeystyö,Level crossing work,6
+8,lighting,Valaistustyö,Lighting work,70
+9,maintenance,Kunnossapito- ja hoitotyö,Maintenance and upkeep work,4
+10,measurement,Tutkimus/mittaus,Surveying / measurement,32
+11,measurement equipment,Silmukka-anturin asentaminen,Inductive loop sensor installation,2
+12,other,,,413
+13,other,20kV ilmajohdon rakentaminen,Construction of a 20 kV overhead power line,2
+14,other,Alitusporaus,Directional drilling / underboring,2
+15,other,Ilmajohto,Overhead line,1
+16,other,Ilmajohtotyö,Overhead line work,1
+17,other,Ilmajototyö/ kaapelityö,Overhead line work / cable work,1
+18,other,Jakaja rakentaminen ja reunakivi,Construction of a divider and kerb,1
+19,other,Jätevesiviemäri vuodon korjaus,Repair of a wastewater sewer leak,1
+20,other,Jouluvalojen asennus,Installation of Christmas lights,2
+21,other,Kaapeli-ja ilmajohtotyö,Cable and overhead line work,1
+22,other,Kaapelikanavaelementtien purku+asennus,Removal and installation of cable duct elements,1
+23,other,Kaivutyö,Excavation work,1
+24,other,Kaivutyö+ennallistaminen,Excavation and reinstatement work,1
+25,other,Kaivuutyö,Excavation work,1
+26,other,Kaivuutyö kevyenliikenteenväylällä,Excavation work on a pedestrian and bicycle path,1
+27,other,Kaukolämpö johdon rakentaminen,Construction of a district heating pipeline,1
+28,other,Kaukolämpötyö,District heating work,1
+29,other,Kaukolämpötyömaa,District heating construction site,1
+30,other,Kaukolämpöverkon rakentaminen,Construction of a district heating network,1
+31,other,Kelikameran huolto,Road weather camera maintenance,1
+32,other,Keskijännitesaneeraus (sähkö),Medium-voltage electrical network renovation,1
+33,other,Keskisaarekkeen rakentaminen,Construction of a central traffic island,1
+34,other,Kiertoreitin opasteiden asentaminen,Installation of detour signs,10
+35,other,Kiertotien tekniikkasillan paalutus,Piling for the detour's utility bridge,1
+36,other,Kuivatuksen parantaminen,Drainage improvement,2
+37,other,kurtturuusujen raivausta,Removal of rugosa roses,1
+38,other,Liikennemerkkien vaihto/lisäys,Replacement / addition of traffic signs,1
+39,other,Liikennevalojen rakentaminen,Installation / construction of traffic lights,1
+40,other,Liikennevalojen siirto,Relocation of traffic lights,2
+41,other,Liikuntasaumatyö,Expansion joint work,1
+42,other,Liito-oravapuiden asennus ja kuljetus,Installation and transport of flying-squirrel habitat trees,1
+43,other,Liittyy Länsiraitiotien rakennukseen.,Related to the construction of the West Tramway.,1
+44,other,Maan ajo,Hauling soil,1
+45,other,Maanajo,Soil hauling,1
+46,other,Matkaviestitukiaseman rakennus.,Construction of a mobile communications base station.,1
+47,other,Muuttuneet liikennejärjestelyt,Changed traffic arrangements,1
+48,other,Näytteenotto,Sampling,2
+50,other,Ojitus,Ditching,1
+51,other,Ojitustyö,Ditching work,2
+52,other,Opasteiden asennus ja purku,Installation and removal of signs,1
+53,other,Opasteiden asentaminen ja purku,Installation and removal of signs,12
+54,other,Pohjatutkimukset,Ground investigations,1
+55,other,pohjatutkimuksia ajokaistalla,Ground investigations on a traffic lane,1
+56,other,Pohjaveden havaintoputken asennus,Installation of a groundwater monitoring pipe,1
+57,other,Pohjaveden suojauksen rakentaminen,Construction of groundwater protection,1
+58,other,Puhelinlinjojen purkutyö,Removal of telephone lines,1
+59,other,Puunpoisto,Tree removal,1
+60,other,Puuston poisto ja raivaus takaluiskasta ,Removal and clearing of vegetation on the back slope ,1
+61,other,Pylväslinjan rakentaminen,Construction of a pole line,1
+62,other,Raitiotien rakentaminen,Tramway construction,1
+63,other,Ratasillan ra,Railway bridge work (source description truncated),2
+64,other,Riista-aidan rakentaminen,Construction of a wildlife fence,2
+65,other,Ruoppaus,Dredging,1
+66,other,Ruoppaus ja vedenalainen louhinta,Dredging and underwater rock excavation,1
+67,other,Ruoppausmassan lastaus traktoriin,Loading dredged material onto a tractor,1
+68,other,sadevesi putkitus,Stormwater pipe installation,1
+69,other,Sähköasemarakentaminen tien ulkopuolella,Construction of an electrical substation outside the road area,1
+70,other,sähköverkon saneeraus,Electrical network renovation,6
+71,other,Siirtotyö,Relocation work,1
+72,other,Siltatöiden valmistelevat työt,Preparatory bridge works,1
+73,other,Sukellustarkastus,Underwater inspection,1
+74,other,Tehdään tien ali suuntaporaus,Directional drilling beneath the road,1
+75,other,Tiealueen puuston poisto ja raivaus,Removal and clearing of trees in the road area,4
+76,other,Tieesääaseman huoltotyö,Road weather station maintenance,1
+77,other,Tien ali suuntaporaus,Directional drilling beneath the road,1
+78,other,Tienalitus kaapeliputkella,Road crossing using a cable duct,1
+79,other,Tien leikkaus,Road cutting,1
+80,other,Tiesääaseman huolto,Road weather station maintenance,1
+81,other,Tietoliikenne kaapelin korjaus ,Telecommunications cable repair ,3
+82,other,Tilapäinen liittymä,Temporary access / junction,2
+83,other,Tilapäiset työmaaliittymät,Temporary construction-site accesses,1
+84,other,Tunnelin saneeraustyö,Tunnel renovation work,1
+85,other,"Tunneli SULJETTU, saneeraustyö","Tunnel CLOSED, renovation work",1
+86,other,Työmaakylttien asennus,Installation of construction-site signs,2
+87,other,"Työmaaliikenne, soranajo työmaalle","Construction-site traffic, hauling gravel to the site",1
+88,other,Työmaaliittymän rakentaminen,Construction of a construction-site access,1
+89,other,Työmaatieliittymä voimajohdolle,Construction-site road access for a power line,1
+90,other,Työnaikaisien asfaltti pohjien teko,Construction of temporary asphalt bases,1
+91,other,Työ tunnelin alueella,Work in the tunnel area,13
+92,other,Uittokanavan kunnostus,Renovation of a log-floating channel,1
+93,other,"Valokuitutyö, alituksia ja kaivuuta","Fiber-optic work, crossings and excavation",2
+94,other,Vedenalainen louhinta,Underwater rock excavation,1
+95,other,Vesihuollon korjaus,Water supply system repair,1
+96,other,Vesihuollon saneeraus kaivamalla ,Water supply system renovation by excavation ,1
+97,other,Vesihuollon saneeraustyö,Water supply system renovation work,1
+98,other,Vesihuoltoputkien rakentaminen,Construction of water supply pipelines,1
+99,other,Vesihuoltotyö,Water supply work,1
+100,other,Vesi- ja viemärijohdot,Water and sewer pipelines,1
+101,other,Vesi- ja viemärityö,Water and sewer work,1
+102,other,Vesijohdon saneeraus,Water pipeline renovation,1
+103,other,Vesivoimalaitoksen huolto ,Hydropower plant maintenance ,2
+104,other,Voimajohdon purku ja rakennustyöt,Power line dismantling and construction work,1
+105,other,Voimajohdon rakentaminen,Construction of a power line,2
+106,other,Voimajohto 110 kV,110 kV power line,2
+107,other,Voimajohtotyö,Power line work,1
+108,other,Voimalinjan rakentaminen,Construction of a power transmission line,2
+109,other,Vuosaaren maantietunnelin korvausinvestointi,Replacement investment in the Vuosaari road tunnel,1
+110,pedestrian and bicycle path,Kevyen liikenteen väylän rakennus,Pedestrian and bicycle path construction,30
+111,resurfacing,Päällystys- tai paikkaustyö,Road resurfacing or patching work,32
+112,road construction,Tienrakennus,Road construction,62
+113,roadside equipment,Tienvarsilaitteiden huolto,Roadside equipment maintenance,12
+114,road surface marking,Tiemerkintätyö,Road marking work,10
+115,stabilization,Jyrsintä-/stabilointityö,Milling / stabilization work,4
+116,structural improvement,Rakenteen parannus,Structural improvement,17
+117,tree and vegetation cutting,Vesakonraivaus,Clearing shrubs and vegetation,16
+118,underpass construction,Alikulkukäytävän rakennus,Underpass construction,5

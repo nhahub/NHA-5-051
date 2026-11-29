@@ -1,0 +1,71 @@
+﻿index,entry_type,finnish_text,english_translation,priority,match_rule,review_status,notes
+0,PHRASE,Tie on suljettu liikenteeltä,The road is closed to traffic.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+1,PHRASE,Paikalla on kiertotieopastus,Detour guidance is available at the location.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+2,PHRASE,Liikenne saattaa ruuhkautua,Traffic may become congested.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+3,PHRASE,Liikennejärjestelyt ovat muuttuneet,Traffic arrangements have changed.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+4,PHRASE,Lautan kantavuus on muuttunut,The ferry's load capacity has changed.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+5,PHRASE,Tapahtumapaikalla on käytössä kiertotie,A detour is in operation at the incident site.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+6,PHRASE,Kiertotien kuvaus,Description of the detour route.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+7,PHRASE,Raskaan ajoneuvon nostotyö,Heavy vehicle lifting/recovery operation.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+8,PHRASE,Onnettomuus,Accident.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+9,PHRASE,Toinen ajorata on suljettu liikenteeltä,One carriageway is closed to traffic.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+10,PHRASE,"Onnettomuus, jossa on mukana raskas ajoneuvo",An accident involving a heavy vehicle.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+11,PHRASE,Tapahtumapaikalla liikenteenohjaus,Traffic control at the incident site.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+12,PHRASE,Lauttaliikenne keskeytetään huoltotyön ajaksi,Ferry services will be suspended for the duration of maintenance work.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+13,PHRASE,Ajokaista suljettu liikenteeltä,A traffic lane is closed to traffic.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+14,PHRASE,Onnettomuuspaikan pelastus- ja raivaustyöt käynnissä,Rescue and clearance operations are underway at the accident site.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+15,PHRASE,Lauttaliikenne keskeytetään puutavaran uiton vuoksi,Ferry services will be suspended due to timber floating.,1,NORMALIZED_EXACT,REVIEWED,Exact normalized phrase match.
+16,WORD,tie,road,2,TOKEN_EXACT,REVIEWED,Base form.
+17,WORD,on,is / has,2,TOKEN_EXACT,REVIEWED,Context-dependent auxiliary verb.
+18,WORD,suljettu,closed,2,TOKEN_EXACT,REVIEWED,Past participle/adjectival form.
+19,WORD,liikenteeltä,from/to traffic,2,TOKEN_EXACT,REVIEWED,Inflected form; in road-closure phrases means 'to traffic'.
+20,WORD,paikalla,at the location,2,TOKEN_EXACT,REVIEWED,Inflected form of paikka.
+21,WORD,kiertotieopastus,detour guidance,2,TOKEN_EXACT,REVIEWED,Compound noun.
+22,WORD,liikenne,traffic,2,TOKEN_EXACT,REVIEWED,Base form.
+23,WORD,saattaa,may / might,2,TOKEN_EXACT,REVIEWED,Modal verb.
+24,WORD,ruuhkautua,become congested,2,TOKEN_EXACT,REVIEWED,Verb infinitive.
+25,WORD,liikennejärjestelyt,traffic arrangements,2,TOKEN_EXACT,REVIEWED,Plural compound noun.
+26,WORD,ovat,are / have,2,TOKEN_EXACT,REVIEWED,Verb form of olla.
+27,WORD,muuttuneet,changed,2,TOKEN_EXACT,REVIEWED,"Past participle, plural."
+28,WORD,lautan,of the ferry,2,TOKEN_EXACT,REVIEWED,Genitive form of lautta.
+29,WORD,kantavuus,load capacity,2,TOKEN_EXACT,REVIEWED,Noun.
+30,WORD,tapahtumapaikalla,at the incident site,2,TOKEN_EXACT,REVIEWED,Inflected compound noun.
+31,WORD,käytössä,in use / in operation,2,TOKEN_EXACT,REVIEWED,Essive/inessive form.
+32,WORD,kiertotie,detour,2,TOKEN_EXACT,REVIEWED,Compound noun.
+33,WORD,kiertotien,of the detour,2,TOKEN_EXACT,REVIEWED,Genitive form.
+34,WORD,kuvaus,description,2,TOKEN_EXACT,REVIEWED,Noun.
+35,WORD,raskaan,heavy,2,TOKEN_EXACT,REVIEWED,Genitive form of raskas.
+36,WORD,ajoneuvon,of the vehicle,2,TOKEN_EXACT,REVIEWED,Genitive form of ajoneuvo.
+37,WORD,nostotyö,lifting operation,2,TOKEN_EXACT,REVIEWED,Compound noun.
+38,WORD,onnettomuus,accident,2,TOKEN_EXACT,REVIEWED,Base form.
+39,WORD,toinen,second / another / one,2,TOKEN_EXACT,REVIEWED,Context-dependent numeral/adjective.
+40,WORD,ajorata,carriageway,2,TOKEN_EXACT,REVIEWED,Roadway/carriageway.
+41,WORD,ajokaista,traffic lane,2,TOKEN_EXACT,REVIEWED,Compound noun.
+42,WORD,liikenteenohjaus,traffic control,2,TOKEN_EXACT,REVIEWED,Compound noun.
+43,WORD,lauttaliikenne,ferry traffic / ferry services,2,TOKEN_EXACT,REVIEWED,Compound noun.
+44,WORD,keskeytetään,is suspended / will be suspended,2,TOKEN_EXACT,REVIEWED,Passive verb form.
+45,WORD,huoltotyön,of maintenance work,2,TOKEN_EXACT,REVIEWED,Genitive form.
+46,WORD,ajaksi,for the duration / period,2,TOKEN_EXACT,REVIEWED,Translative form.
+47,WORD,jossa,in which / where,2,TOKEN_EXACT,REVIEWED,Relative pronoun form.
+48,WORD,mukana,involved / included,2,TOKEN_EXACT,REVIEWED,Adverb.
+49,WORD,raskas,heavy,2,TOKEN_EXACT,REVIEWED,Base form.
+50,WORD,ajoneuvo,vehicle,2,TOKEN_EXACT,REVIEWED,Base form.
+51,WORD,onnettomuuspaikan,of the accident site,2,TOKEN_EXACT,REVIEWED,Genitive compound form.
+52,WORD,pelastus,rescue,2,TOKEN_EXACT,REVIEWED,Noun.
+53,WORD,raivaustyöt,clearance operations,2,TOKEN_EXACT,REVIEWED,Plural compound noun.
+54,WORD,käynnissä,underway / in progress,2,TOKEN_EXACT,REVIEWED,Adverbial expression.
+55,WORD,puutavaran,of timber,2,TOKEN_EXACT,REVIEWED,Genitive form.
+56,WORD,uiton,of floating / rafting,2,TOKEN_EXACT,REVIEWED,Genitive form of uitto; timber floating context.
+57,WORD,vuoksi,because of / due to,2,TOKEN_EXACT,REVIEWED,Postposition.
+58,PHRASE,Ajokaistoja on kavennettu,Traffic lanes have been narrowed.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+59,PHRASE,Ajokaistoja suljettu liikenteeltä,Lanes are closed to traffic.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+60,PHRASE,Ajoneuvon suurin sallittu korkeus,Maximum permitted vehicle height.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+61,PHRASE,Ajoneuvon suurin sallittu leveys,Maximum permitted vehicle width.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+62,PHRASE,Ajoneuvon suurin sallittu massa,Maximum permitted vehicle mass.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+63,PHRASE,Ajoneuvon suurin sallittu pituus,Maximum permitted vehicle length.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+64,PHRASE,Liikenne ohjataan kaksisuuntaisena toiselle ajoradalle,Two-way traffic is diverted onto the opposite carriageway.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+65,PHRASE,Liikenne ohjataan vuorotellen tapahtumapaikan ohi,Traffic is directed alternately past the incident site.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+66,PHRASE,Liikenne on jonoutunut,Traffic is queuing.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+67,PHRASE,Liikenne pysäytetään ajoittain,Traffic is stopped intermittently.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+68,PHRASE,Nopeusrajoitus,Speed limit.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+69,PHRASE,Paikalla tilapäinen liikennevalo-ohjaus,Temporary traffic signal control is in place.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.

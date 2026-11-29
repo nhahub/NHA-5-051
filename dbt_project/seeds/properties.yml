@@ -1,0 +1,25 @@
+version: 2
+
+seeds:
+  - name: variable_sign_message_dictionary
+    description: >
+      Dictionary mapping original variable sign messages
+      to English translations and analytical categories.
+
+    columns:
+      - name: original_text
+        data_tests:
+          - not_null
+          - unique
+
+      - name: english_translation
+        data_tests:
+          - not_null
+
+      - name: main_category
+        data_tests:
+          - not_null
+
+      - name: subcategory
+        data_tests:
+          - not_null
