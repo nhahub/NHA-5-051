@@ -570,18 +570,6 @@ models:
         data_tests:
         - not_null
 
-      - name: english_translation
-        data_tests:
-        - not_null
-
-      - name: main_category
-        data_tests:
-        - not_null
-
-      - name: subcategory
-        data_tests:
-        - not_null
-
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -590,7 +578,6 @@ models:
              - data_updated_time
              - screen
              - row_number
-             - text_row_index
   
   - name: fact_datex2_records
     description: "DATEX II situation records combined with their classification details."

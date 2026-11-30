@@ -1,11 +1,15 @@
 services:
 
+  # ==========================================================
+  # Kafka - KRaft Mode
+  # ==========================================================
+
   kafka:
-    image: apache/kafka:4.4.0
+    image: apache/kafka:4.1.1
     restart: unless-stopped
 
     ports:
-      - "9092:9092"
+      - "29092:29092"
 
     environment:
       CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
@@ -15,13 +19,14 @@ services:
 
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
 
-      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:29092,CONTROLLER://:9093
+
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:29092
 
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
 
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
 
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
@@ -35,18 +40,23 @@ services:
     healthcheck:
       test:
         - CMD-SHELL
-        - /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092
+        - /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:29092
       interval: 15s
       timeout: 10s
       retries: 10
+      start_period: 30s
 
+
+  # ==========================================================
+  # PostgreSQL
+  # ==========================================================
 
   postgres:
     image: postgres:17-bookworm
     restart: unless-stopped
 
     ports:
-      - "5434:5432"
+      - "5432:5432"
 
     environment:
       POSTGRES_DB: traffic_analytics
@@ -61,12 +71,19 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 20s
 
+
+# ============================================================
+# Persistent Volumes
+# ============================================================
 
 volumes:
+
   kafka_data:
-    name: traffic_analytics_kafka_data
+    external: true
+    name: real-time-traffic-analytics_kafka_data
 
   postgres_data:
     external: true
-    name: de_postgres_data
+    name: real-time-traffic-analytics_postgres_data

@@ -4,5 +4,5 @@ requests==2.34.2
 xmltodict==1.0.4
 dbt-core==1.12.7
 dbt-postgres==1.11.0
-python-dotenv==1.0.1
+python-dotenv>=1.2,<2.0
 pyproj==3.8.0

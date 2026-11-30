@@ -9,11 +9,16 @@ test-paths: ["tests"]
 
 models:
   traffic_analytics:
-    silver:
+
+    staging:
       +materialized: table
       +schema: silver
 
-    gold:
+    intermediate:
+      +materialized: table
+      +schema: gold
+
+    marts:
       +materialized: table
       +schema: gold
     
