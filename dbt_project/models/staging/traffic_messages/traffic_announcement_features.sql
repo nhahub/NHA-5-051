@@ -52,8 +52,7 @@ SELECT
     feature_index,
 
     feature ->> 'name' AS name,
-    feature ->> 'quantity' AS quantity,
-    feature ->> 'unit' AS unit,
+    feature ->> 'description' AS description,
 
     fetched_at,
     kafka_timestamp,

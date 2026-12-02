@@ -79,8 +79,9 @@ SELECT
     phase_index,
     work_type_index,
 
-    work_type ->> 'type' AS work_type,
-    work_type ->> 'description' AS description,
+    NULLIF(TRIM(work_type ->> 'type'), '') AS work_type,
+
+    NULLIF(TRIM(work_type ->> 'description'), '') AS description,
 
     fetched_at,
     kafka_timestamp,

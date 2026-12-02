@@ -79,3 +79,26 @@
 5246,HITAIN_5MIN_LIUKUVA_SUUNTA2,,Slowest speed direction 2 (rolling 5 min)
 5301,LIUKUVAN_NOPEUDEN_MINIMI_SUUNTA1,,Minimum rolling speed direction 1
 5302,LIUKUVAN_NOPEUDEN_MINIMI_SUUNTA2,tuottaa kaistakohtaisesti lasketun Vk-arvon minimiarvon jokaisen ajoneuvoylityksen jälkeen,Minimum of lane-specific calculated Vk speed values after each vehicle passage
+5093,LIUKUVA_NOPEUS_KAISTA_10,Nopeussuure kaista10,"Speed measurement, lane 10"
+5094,LIUKUVA_NOPEUS_KAISTA_11,Nopeussuure kaista11,"Speed measurement, lane 11"
+5095,LIUKUVA_NOPEUS_KAISTA_12,Nopeussuure kaista12,"Speed measurement, lane 12"
+5096,LIUKUVA_NOPEUS_KAISTA_13,Nopeussuure kaista13,"Speed measurement, lane 13"
+5097,LIUKUVA_NOPEUS_KAISTA_14,Nopeussuure kaista14,"Speed measurement, lane 14"
+5101,OHITUKSET_5MIN_KIINTEA_KAISTA10,Liikennemääräsuure kaista 10 (-5 min),"Traffic volume measurement, fixed lane 10 (5-minute interval)"
+5102,OHITUKSET_5MIN_KIINTEA_KAISTA11,Liikennemääräsuure kaista 11 (-5 min),"Traffic volume measurement, fixed lane 11 (5-minute interval)"
+5103,OHITUKSET_5MIN_KIINTEA_KAISTA12,Liikennemääräsuure kaista 12 (-5 min),"Traffic volume measurement, fixed lane 12 (5-minute interval)"
+5104,OHITUKSET_5MIN_KIINTEA_KAISTA13,Liikennemääräsuure kaista 13 (-5 min),"Traffic volume measurement, fixed lane 13 (5-minute interval)"
+5105,OHITUKSET_5MIN_KIINTEA_KAISTA14,Liikennemääräsuure kaista 14 (-5 min),"Traffic volume measurement, fixed lane 14 (5-minute interval)"
+5190,OHITUKSET_5MIN_LIUKUVA_YHTEENSÄ,Ajoneuvomäärä yhteensä (-5 min),"Total vehicle count (rolling 5-minute interval)"
+6001,SUUNTA1,Suunnassa 1 oleva ISO kaupunki/paikkakunta,"ISO city/municipality in direction 1"
+6002,SUUNTA2,Suunnassa 2 oleva ISO kaupunki/paikkakunta,"ISO city/municipality in direction 2"
+6003,TIEN_SUUNTA,STien suunta suunnan 1 asteina karttaesityksiä varten.,"Road orientation in degrees relative to direction 1, for map display"
+20001,NOPEUSSUOSITUS,Nopeussuositus,Recommended speed
+30001,INFOMERKKI_VAROITUS,,Information sign - Warning
+30003,INFOMERKKI_TEKSTI1,,Information sign - Text 1
+30005,INFOMERKKI_TEKSTI2,,Information sign - Text 2
+50001,KERUULUOKKA,"Keruuväli 1=A, 2=B, 3=C, 4=D, 5=E","Data collection interval category (A-E)"
+60000,TILA,Aseman tila laatutietojärjestelmässä. 0=OK,Station status in the quality information system (0 = OK)
+60002,A_KERUUTILA,Aseman keruutila: Katso arvovastineet-taulusta,Station data collection status (see value mapping table)
+60003,K_KERUUTILA,"Keruuprosessin tila (0=käynnistyi,1=hengissä,-1=pys.laillisesti)","Data collection process status (0 = started, 1 = running, -1 = stopped normally)"
+100000,HALYTYSTASO,,Alarm level

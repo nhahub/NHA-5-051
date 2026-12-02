@@ -82,13 +82,22 @@ SELECT
     restriction ->> 'type' AS restriction_type,
 
     restriction -> 'restriction' ->> 'name'
-        AS restriction_name,
+    AS restriction_name,
 
-    restriction -> 'restriction' ->> 'quantity'
-        AS quantity,
+    restriction -> 'restriction' ->> 'description'
+    AS restriction_description,
+
+    (restriction -> 'restriction' ->> 'quantity')::NUMERIC
+    AS quantity,
 
     restriction -> 'restriction' ->> 'unit'
-        AS unit,
+    AS unit,
+
+    (restriction -> 'restriction' -> 'timeAndDuration' ->> 'startTime')
+    ::TIMESTAMPTZ AS restriction_start_time,
+
+    (restriction -> 'restriction' -> 'timeAndDuration' ->> 'endTime')
+    ::TIMESTAMPTZ AS restriction_end_time,
 
     fetched_at,
     kafka_timestamp,

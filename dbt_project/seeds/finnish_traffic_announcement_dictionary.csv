@@ -69,3 +69,5 @@
 67,PHRASE,Liikenne pysäytetään ajoittain,Traffic is stopped intermittently.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
 68,PHRASE,Nopeusrajoitus,Speed limit.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
 69,PHRASE,Paikalla tilapäinen liikennevalo-ohjaus,Temporary traffic signal control is in place.,1,NORMALIZED_EXACT,PENDING_REVIEW,Added from distinct roadwork announcement feature names; verify translation in context.
+70,WORD,rikkoutunut,broken-down,2,TOKEN_EXACT,REVIEWED,Past participle; describes a broken or disabled vehicle.
+71,WORD,tiellä,on the road,2,TOKEN_EXACT,REVIEWED,Adessive case of tie (road).

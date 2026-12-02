@@ -11,8 +11,3 @@ FROM {{ source('raw', 'kafka_messages') }}
 
 WHERE topic = 'weather.stations.reference.raw'
 
-AND EXISTS (
-    SELECT 1
-    FROM {{ ref('weather_measurements') }} m
-    WHERE m.station_id = (data -> 'properties' ->> 'id')::BIGINT
-)

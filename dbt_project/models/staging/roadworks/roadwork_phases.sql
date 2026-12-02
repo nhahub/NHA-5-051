@@ -90,8 +90,8 @@ SELECT
     phase -> 'location' ->> 'locationTableVersion'
         AS location_table_version,
 
-    phase -> 'location' -> 'locationDetails'
-        AS location_details,
+    phase -> 'locationDetails'
+    AS location_details,
 
     phase -> 'location' ->> 'direction'
         AS road_direction,

@@ -80,8 +80,10 @@ SELECT
     working_hour_index,
 
     working_hour ->> 'weekday' AS weekday,
-    working_hour ->> 'startTime' AS start_time,
-    working_hour ->> 'endTime' AS end_time,
+
+    (working_hour ->> 'startTime')::TIME AS start_time,
+
+    (working_hour ->> 'endTime')::TIME AS end_time,
 
     fetched_at,
     kafka_timestamp,
