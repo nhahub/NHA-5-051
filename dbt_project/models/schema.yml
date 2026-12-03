@@ -506,17 +506,14 @@ models:
   
   - name: fact_variable_sign_text
     description: >
-      Historical text rows displayed by variable signs.
-      Each row represents one text row on one sign at one snapshot.
+      Historical text content displayed by variable signs.
+      Each row represents one sign at one snapshot,
+      containing its screen and up to two text rows.
 
     columns:
       - name: variable_sign_key
         data_tests:
           - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_variable_sign')
-                field: variable_sign_key
 
       - name: data_updated_time
         data_tests:
@@ -534,17 +531,11 @@ models:
         data_tests:
           - not_null
 
-      - name: row_number
-        data_tests:
-          - not_null
+      - name: row_1_text
+        description: First displayed text row.
 
-      - name: text_row_index
-        data_tests:
-          - not_null
-
-      - name: text
-        data_tests:
-          - not_null
+      - name: row_2_text
+        description: Second displayed text row.
 
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -552,9 +543,6 @@ models:
             combination_of_columns:
               - variable_sign_key
               - data_updated_time
-              - screen
-              - row_number
-              - text_row_index
 
   - name: int_variable_sign_message_classification
     description: >

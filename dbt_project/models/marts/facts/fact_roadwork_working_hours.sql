@@ -15,8 +15,8 @@ WITH working_hours AS (
 
         weekday,
 
-        NULLIF(TRIM(start_time), '')::TIME AS start_time,
-        NULLIF(TRIM(end_time), '')::TIME AS end_time,
+        start_time,
+        end_time,
 
         fetched_at
 

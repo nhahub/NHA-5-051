@@ -14,7 +14,7 @@ WITH restrictions AS (
 
         restriction_type,
 
-        NULLIF(TRIM(quantity), '')::NUMERIC AS quantity,
+        quantity,
 
         unit,
         

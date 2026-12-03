@@ -8,7 +8,6 @@ SELECT
     name,
     quantity,
     unit,
-    announcement_title_en,
+    feature_name_en,
     translation_status
-
 FROM {{ ref('roadwork_announcement_features') }}

@@ -19,9 +19,7 @@ announcements AS (
         sender,
 
         announcement_start_time,
-        announcement_end_time,
-
-        early_closing
+        announcement_end_time
 
     FROM {{ ref('roadwork_announcements') }}
 
@@ -77,7 +75,6 @@ joined AS (
         a.title AS announcement_title,
         a.additional_information AS announcement_additional_information,
         a.sender AS announcement_sender,
-        a.early_closing,
 
         -- Lineage
         p.raw_message_id,
