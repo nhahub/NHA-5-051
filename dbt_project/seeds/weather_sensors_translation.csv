@@ -114,3 +114,16 @@ Tuulen keskinopeus 10 minuutin ajalta                           ,Average wind sp
 Tuulen maksiminopeus 10 minuutin ajalta,Maximum wind speed over 10 minutes
 Veden määrä tienpinnalla DSC-anturilta 1,Amount of water on the road surface from DSC sensor 1
 Veden määrä tienpinnalla DSC-anturilta 2,Amount of water on the road surface from DSC sensor 2
+Ennustettu tuulensuunta,Forecast wind direction
+Ennustettu tuulen nopeus,Forecast wind speed
+Ennustettu pilvisyys taivaankannen kahdeksasosina,Forecast cloud cover (in oktas)
+Ennustettu sateen olomuoto,Forecast precipitation type
+"Ennustettu sateen intensiteetti vetenä, mm/h","Forecast precipitation intensity as water (mm/h)"
+Ennustettu sateen todenndkvisyys,Forecast probability of precipitation
+Ennustettu ilman lampotila,Forecast air temperature
+Ennustettu tien lampotila,Forecast road temperature
+Ennustettu kastepistelampotila,Forecast dew point temperature
+Ennustettu edellisen 1 tunnin sademäärä millimetreinä,Forecast precipitation amount during the previous hour (mm)
+"Ennustettu tienpinnan- ja kastepistelämpötilan välinen ero (tienpinta - kastep.).","Forecast difference between road surface temperature and dew point (road surface - dew point)"
+Tien pinnalla oleva kosteuden määrä (mm) tienpinta-anturilla 3,"Amount of moisture on the road surface (mm), road surface sensor 3"
+Tien pinnalla oleva kosteuden määrä (mm) tienpinta-anturilla 4,"Amount of moisture on the road surface (mm), road surface sensor 4"

@@ -1,7 +1,7 @@
 
 {{ config(materialized='table') }}
 
-WITH phase_records AS (
+WITH restriction_records AS (
     SELECT
         id AS raw_message_id,
 
@@ -14,10 +14,14 @@ WITH phase_records AS (
         (announcement_ordinality - 1)::INTEGER
             AS announcement_index,
 
-        (phase_ordinality - 1)::INTEGER
-            AS phase_index,
+        p.value ->> 'id' AS phase_id,
 
-        p.value AS phase,
+        (phase_ordinality - 1)::INTEGER AS phase_index,
+
+        (restriction_ordinality - 1)::INTEGER
+            AS restriction_index,
+
+        r.value AS restriction,
 
         fetched_at,
         kafka_timestamp,
@@ -37,6 +41,13 @@ WITH phase_records AS (
         )
     ) WITH ORDINALITY AS p(value, phase_ordinality)
 
+    CROSS JOIN LATERAL jsonb_array_elements(
+        COALESCE(
+            p.value -> 'restrictions',
+            '[]'::JSONB
+        )
+    ) WITH ORDINALITY AS r(value, restriction_ordinality)
+
     WHERE topic = 'traffic.roadworks.raw'
 ),
 
@@ -49,13 +60,14 @@ deduplicated AS (
                 situation_id,
                 version,
                 announcement_index,
-                phase_index
+                phase_index,
+                restriction_index
             ORDER BY
                 fetched_at DESC,
                 raw_message_id DESC
         ) AS row_number
 
-    FROM phase_records
+    FROM restriction_records
 )
 
 SELECT
@@ -63,38 +75,29 @@ SELECT
     situation_id,
     version,
     announcement_index,
+    phase_id,
     phase_index,
+    restriction_index,
 
-    phase ->> 'id' AS phase_id,
+    restriction ->> 'type' AS restriction_type,
 
-    (phase -> 'timeAndDuration' ->> 'startTime')::TIMESTAMPTZ
-        AS start_time,
+    restriction -> 'restriction' ->> 'name'
+    AS restriction_name,
 
-    (phase -> 'timeAndDuration' ->> 'endTime')::TIMESTAMPTZ
-        AS end_time,
+    restriction -> 'restriction' ->> 'description'
+    AS restriction_description,
 
-    (phase ->> 'restrictionsLiftable')::BOOLEAN
-        AS restrictions_liftable,
+    (restriction -> 'restriction' ->> 'quantity')::NUMERIC
+    AS quantity,
 
-    phase ->> 'severity' AS severity,
+    restriction -> 'restriction' ->> 'unit'
+    AS unit,
 
-    phase -> 'location' ->> 'description'
-        AS location_description,
+    (restriction -> 'restriction' -> 'timeAndDuration' ->> 'startTime')
+    ::TIMESTAMPTZ AS restriction_start_time,
 
-    phase -> 'location' ->> 'countryCode'
-        AS location_country_code,
-
-    phase -> 'location' ->> 'locationTableNumber'
-        AS location_table_number,
-
-    phase -> 'location' ->> 'locationTableVersion'
-        AS location_table_version,
-
-    phase -> 'location' -> 'locationDetails'
-        AS location_details,
-
-    phase -> 'location' ->> 'direction'
-        AS road_direction,
+    (restriction -> 'restriction' -> 'timeAndDuration' ->> 'endTime')
+    ::TIMESTAMPTZ AS restriction_end_time,
 
     fetched_at,
     kafka_timestamp,

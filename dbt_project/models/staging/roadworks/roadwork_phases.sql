@@ -1,7 +1,7 @@
 
 {{ config(materialized='table') }}
 
-WITH work_type_records AS (
+WITH phase_records AS (
     SELECT
         id AS raw_message_id,
 
@@ -14,14 +14,10 @@ WITH work_type_records AS (
         (announcement_ordinality - 1)::INTEGER
             AS announcement_index,
 
-        p.value ->> 'id' AS phase_id,
+        (phase_ordinality - 1)::INTEGER
+            AS phase_index,
 
-        (phase_ordinality - 1)::INTEGER AS phase_index,
-
-        (work_type_ordinality - 1)::INTEGER
-            AS work_type_index,
-
-        w.value AS work_type,
+        p.value AS phase,
 
         fetched_at,
         kafka_timestamp,
@@ -41,13 +37,6 @@ WITH work_type_records AS (
         )
     ) WITH ORDINALITY AS p(value, phase_ordinality)
 
-    CROSS JOIN LATERAL jsonb_array_elements(
-        COALESCE(
-            p.value -> 'workTypes',
-            '[]'::JSONB
-        )
-    ) WITH ORDINALITY AS w(value, work_type_ordinality)
-
     WHERE topic = 'traffic.roadworks.raw'
 ),
 
@@ -60,14 +49,13 @@ deduplicated AS (
                 situation_id,
                 version,
                 announcement_index,
-                phase_index,
-                work_type_index
+                phase_index
             ORDER BY
                 fetched_at DESC,
                 raw_message_id DESC
         ) AS row_number
 
-    FROM work_type_records
+    FROM phase_records
 )
 
 SELECT
@@ -75,12 +63,38 @@ SELECT
     situation_id,
     version,
     announcement_index,
-    phase_id,
     phase_index,
-    work_type_index,
 
-    work_type ->> 'type' AS work_type,
-    work_type ->> 'description' AS description,
+    phase ->> 'id' AS phase_id,
+
+    (phase -> 'timeAndDuration' ->> 'startTime')::TIMESTAMPTZ
+        AS start_time,
+
+    (phase -> 'timeAndDuration' ->> 'endTime')::TIMESTAMPTZ
+        AS end_time,
+
+    (phase ->> 'restrictionsLiftable')::BOOLEAN
+        AS restrictions_liftable,
+
+    phase ->> 'severity' AS severity,
+
+    phase -> 'location' ->> 'description'
+        AS location_description,
+
+    phase -> 'location' ->> 'countryCode'
+        AS location_country_code,
+
+    phase -> 'location' ->> 'locationTableNumber'
+        AS location_table_number,
+
+    phase -> 'location' ->> 'locationTableVersion'
+        AS location_table_version,
+
+    phase -> 'locationDetails'
+    AS location_details,
+
+    phase -> 'location' ->> 'direction'
+        AS road_direction,
 
     fetched_at,
     kafka_timestamp,

@@ -1,3 +1,6 @@
+
+{{ config(materialized='table') }}
+
 WITH situation_records AS (
 
     SELECT *

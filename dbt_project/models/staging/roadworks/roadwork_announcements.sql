@@ -73,20 +73,17 @@ SELECT
     announcement -> 'location' ->> 'description'
         AS location_description,
 
-    announcement -> 'location' ->> 'tableNumber'
-        AS location_table_number,
+    announcement -> 'location' ->> 'locationTableNumber'
+    AS location_table_number,
 
-    announcement -> 'location' ->> 'tableVersion'
-        AS location_table_version,
+announcement -> 'location' ->> 'locationTableVersion'
+    AS location_table_version,
 
     announcement -> 'locationDetails'
         AS location_details,
 
     announcement -> 'locationOpenLr'
         AS location_open_lr,
-
-    announcement -> 'earlyClosing'
-        AS early_closing,
 
     fetched_at,
     kafka_timestamp,

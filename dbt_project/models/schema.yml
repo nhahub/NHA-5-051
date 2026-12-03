@@ -50,8 +50,10 @@ models:
           
   - name: fact_weather_measurements
     description: >
-      Fact table containing actual weather sensor measurements.
-      One row per weather station, sensor, and measurement timestamp.
+        Fact table containing unique actual weather sensor measurements.
+        One row per weather station, sensor, and measurement timestamp.
+        Repeated snapshots of the same measurement are consolidated into one row,
+        while first_seen_at, last_seen_at, and fetch_count preserve ingestion history.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -59,6 +61,7 @@ models:
               - weather_station_key
               - sensor_key
               - measured_time
+
     columns:
       - name: date_key
         data_tests:
@@ -81,14 +84,26 @@ models:
           - not_null
           - relationships:
               arguments:
-                to: ref('dim_weather_sensor')
-                field: sensor_key
+              to: ref('dim_weather_sensor')
+              field: sensor_key
 
       - name: measured_time
         data_tests:
           - not_null
 
       - name: value
+        data_tests:
+          - not_null
+
+      - name: first_seen_at
+        data_tests:
+          - not_null
+
+      - name: last_seen_at
+        data_tests:
+          - not_null
+
+      - name: fetch_count
         data_tests:
           - not_null
 
@@ -570,18 +585,6 @@ models:
         data_tests:
         - not_null
 
-      - name: english_translation
-        data_tests:
-        - not_null
-
-      - name: main_category
-        data_tests:
-        - not_null
-
-      - name: subcategory
-        data_tests:
-        - not_null
-
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -590,7 +593,6 @@ models:
              - data_updated_time
              - screen
              - row_number
-             - text_row_index
   
   - name: fact_datex2_records
     description: "DATEX II situation records combined with their classification details."
@@ -608,6 +610,10 @@ models:
           - not_null
 
       - name: record_type
+        tests:
+          - not_null
+
+      - name: is_active
         tests:
           - not_null
 

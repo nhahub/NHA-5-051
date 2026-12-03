@@ -1,7 +1,7 @@
 
 {{ config(materialized='table') }}
 
-WITH working_hour_records AS (
+WITH work_type_records AS (
     SELECT
         id AS raw_message_id,
 
@@ -18,10 +18,10 @@ WITH working_hour_records AS (
 
         (phase_ordinality - 1)::INTEGER AS phase_index,
 
-        (working_hour_ordinality - 1)::INTEGER
-            AS working_hour_index,
+        (work_type_ordinality - 1)::INTEGER
+            AS work_type_index,
 
-        wh.value AS working_hour,
+        w.value AS work_type,
 
         fetched_at,
         kafka_timestamp,
@@ -43,10 +43,10 @@ WITH working_hour_records AS (
 
     CROSS JOIN LATERAL jsonb_array_elements(
         COALESCE(
-            p.value -> 'workingHours',
+            p.value -> 'workTypes',
             '[]'::JSONB
         )
-    ) WITH ORDINALITY AS wh(value, working_hour_ordinality)
+    ) WITH ORDINALITY AS w(value, work_type_ordinality)
 
     WHERE topic = 'traffic.roadworks.raw'
 ),
@@ -61,13 +61,13 @@ deduplicated AS (
                 version,
                 announcement_index,
                 phase_index,
-                working_hour_index
+                work_type_index
             ORDER BY
                 fetched_at DESC,
                 raw_message_id DESC
         ) AS row_number
 
-    FROM working_hour_records
+    FROM work_type_records
 )
 
 SELECT
@@ -77,11 +77,11 @@ SELECT
     announcement_index,
     phase_id,
     phase_index,
-    working_hour_index,
+    work_type_index,
 
-    working_hour ->> 'weekday' AS weekday,
-    working_hour ->> 'startTime' AS start_time,
-    working_hour ->> 'endTime' AS end_time,
+    NULLIF(TRIM(work_type ->> 'type'), '') AS work_type,
+
+    NULLIF(TRIM(work_type ->> 'description'), '') AS description,
 
     fetched_at,
     kafka_timestamp,

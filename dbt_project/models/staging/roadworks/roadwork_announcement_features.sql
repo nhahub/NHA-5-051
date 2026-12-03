@@ -63,7 +63,7 @@ source_data AS (
         feature_index,
 
         feature ->> 'name' AS name,
-        feature ->> 'quantity' AS quantity,
+        (feature ->> 'quantity')::NUMERIC AS quantity,
         feature ->> 'unit' AS unit,
 
         fetched_at,
@@ -211,7 +211,7 @@ SELECT
         p.phrase_translation,
         w.translated_title,
         p.name
-    ) AS announcement_title_en,
+    ) AS feature_name_en,
 
     CASE
         WHEN p.phrase_translation IS NOT NULL

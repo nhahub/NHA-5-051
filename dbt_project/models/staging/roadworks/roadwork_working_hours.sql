@@ -1,7 +1,7 @@
 
 {{ config(materialized='table') }}
 
-WITH restriction_records AS (
+WITH working_hour_records AS (
     SELECT
         id AS raw_message_id,
 
@@ -18,10 +18,10 @@ WITH restriction_records AS (
 
         (phase_ordinality - 1)::INTEGER AS phase_index,
 
-        (restriction_ordinality - 1)::INTEGER
-            AS restriction_index,
+        (working_hour_ordinality - 1)::INTEGER
+            AS working_hour_index,
 
-        r.value AS restriction,
+        wh.value AS working_hour,
 
         fetched_at,
         kafka_timestamp,
@@ -43,10 +43,10 @@ WITH restriction_records AS (
 
     CROSS JOIN LATERAL jsonb_array_elements(
         COALESCE(
-            p.value -> 'restrictions',
+            p.value -> 'workingHours',
             '[]'::JSONB
         )
-    ) WITH ORDINALITY AS r(value, restriction_ordinality)
+    ) WITH ORDINALITY AS wh(value, working_hour_ordinality)
 
     WHERE topic = 'traffic.roadworks.raw'
 ),
@@ -61,13 +61,13 @@ deduplicated AS (
                 version,
                 announcement_index,
                 phase_index,
-                restriction_index
+                working_hour_index
             ORDER BY
                 fetched_at DESC,
                 raw_message_id DESC
         ) AS row_number
 
-    FROM restriction_records
+    FROM working_hour_records
 )
 
 SELECT
@@ -77,18 +77,13 @@ SELECT
     announcement_index,
     phase_id,
     phase_index,
-    restriction_index,
+    working_hour_index,
 
-    restriction ->> 'type' AS restriction_type,
+    working_hour ->> 'weekday' AS weekday,
 
-    restriction -> 'restriction' ->> 'name'
-        AS restriction_name,
+    (working_hour ->> 'startTime')::TIME AS start_time,
 
-    restriction -> 'restriction' ->> 'quantity'
-        AS quantity,
-
-    restriction -> 'restriction' ->> 'unit'
-        AS unit,
+    (working_hour ->> 'endTime')::TIME AS end_time,
 
     fetched_at,
     kafka_timestamp,

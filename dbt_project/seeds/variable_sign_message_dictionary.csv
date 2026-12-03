@@ -107,3 +107,5 @@ TUULI 17 m/s,Wind speed 17 m/s,WEATHER,WIND_SPEED
 3 m/s,Wind speed 3 m/s,WEATHER,WIND_SPEED
 23 m/s,Wind speed 23 m/s,WEATHER,WIND_SPEED
 7 m/s,Wind speed 7 m/s,WEATHER,WIND_SPEED
+Vaarallinen tien reuna,Dangerous road edge,ROAD_CONDITION,ROAD_HAZARD
+Hirvieläimiä,Deer,ROAD_HAZARD,ANIMAL_HAZARD

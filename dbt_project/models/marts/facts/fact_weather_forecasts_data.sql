@@ -83,6 +83,3 @@ SELECT
     f.raw_message_id
 
 FROM forecasts f
-
-LEFT JOIN {{ ref('dim_weather_forecast_section') }} d
-    ON f.forecast_section_id = d.forecast_section_key

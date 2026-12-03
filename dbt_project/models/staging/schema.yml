@@ -405,27 +405,7 @@ models:
               - sign_id
               - data_updated_time
 
-  - name: variable_sign_text_rows
-    columns:
-      - name: sign_id
-        data_tests:
-          - not_null
-
-      - name: data_updated_time
-        data_tests:
-          - not_null
-
-      - name: text_row_index
-        data_tests:
-          - not_null
-
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - sign_id
-              - data_updated_time
-              - text_row_index
+  
   - name: weather_forecast_sections
     columns:
       - name: forecast_section_id

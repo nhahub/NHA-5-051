@@ -14,9 +14,6 @@ WITH roadwork_records AS (
         data -> 'properties' ->> 'situationType'
             AS situation_type,
 
-        data -> 'properties' ->> 'trafficAnnouncementType'
-            AS traffic_announcement_type,
-
         (data -> 'properties' ->> 'releaseTime')::TIMESTAMPTZ
             AS release_time,
 
@@ -79,7 +76,6 @@ SELECT
     version,
 
     situation_type,
-    traffic_announcement_type,
 
     release_time,
     version_time,
