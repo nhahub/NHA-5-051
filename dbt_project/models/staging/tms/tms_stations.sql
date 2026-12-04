@@ -16,9 +16,3 @@ FROM {{ source('raw', 'kafka_messages') }}
 
 WHERE topic = 'tms.stations.reference.raw'
 
-AND EXISTS (
-    SELECT 1
-    FROM {{ ref('tms_measurements') }} m
-    WHERE m.station_id = (data ->> 'id')::BIGINT
-      AND m.tms_number = (data -> 'properties' ->> 'tmsNumber')::BIGINT
-)

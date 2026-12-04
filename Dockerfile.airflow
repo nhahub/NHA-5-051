@@ -1,0 +1,16 @@
+FROM apache/airflow:3.4.0-python3.12
+
+ARG AIRFLOW_UID=1000
+
+USER root
+
+RUN usermod --uid "${AIRFLOW_UID}" airflow \
+    && chown -R "${AIRFLOW_UID}:0" /home/airflow
+
+USER airflow
+
+COPY requirements.txt /requirements.txt
+
+RUN pip install --no-cache-dir \
+    "apache-airflow==${AIRFLOW_VERSION}" \
+    -r /requirements.txt

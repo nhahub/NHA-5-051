@@ -1,4 +1,7 @@
-{{ config(materialized='table') }}
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH measurements AS (
 
@@ -41,7 +44,14 @@ WITH measurements AS (
         END
     ) WITH ORDINALITY AS sensor(value, ordinality)
 
-    WHERE m.topic = 'tms.stations.data.raw'
+   WHERE m.topic = 'tms.stations.data.raw'
+
+{% if is_incremental() %}
+    AND m.id > (
+        SELECT COALESCE(MAX(raw_message_id), 0)
+        FROM {{ this }}
+    )
+{% endif %}
 
 )
 

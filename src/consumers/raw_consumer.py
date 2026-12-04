@@ -1,13 +1,15 @@
+
 import json
 import logging
-from pyexpat.errors import messages
-from kafka import KafkaConsumer, TopicPartition, consumer
+
+from kafka import KafkaConsumer, TopicPartition
 from kafka.structs import OffsetAndMetadata
+
 from src.config.settings import KAFKA_BOOTSTRAP_SERVERS
 
-from src.database.raw_postgres_loader import (
+from src.database.raw_dynamic_postgres_loader import (
     create_db_connection,
-    insert_messages
+    insert_dynamic_messages
 )
 
 
@@ -21,46 +23,20 @@ GROUP_ID = "digitraffic-raw-loader-v1"
 
 BATCH_SIZE = 500
 
+
+# ==========================================
+# Dynamic Topics Only
+# ==========================================
+
 TOPICS = [
-
-    # ==================================
-    # Static Reference Data
-    # ==================================
-
-    "tms.stations.reference.raw",
-    "tms.sensors.reference.raw",
-
-    "maintenance.tasks.reference.raw",
-
-    "traffic.area_geometries.reference.raw",
-    "traffic.locations.reference.raw",
-    "traffic.location_subtypes.reference.raw",
-    "traffic.location_types.reference.raw",
-
-    "weather.stations.reference.raw",
-    "weather.sensors.reference.raw",
-
-    "variable.signs.code_descriptions.reference.raw",
-    "weather.forecast_sections.raw",
-
-
-    # ==================================
-    # Dynamic Data
-    # ==================================
-
     "tms.stations.data.raw",
-
     "maintenance.routes.latest.raw",
-
     "traffic.announcements.raw",
     "traffic.roadworks.raw",
     "traffic.datex2.raw",
-
     "variable.signs.raw",
-
     "weather.forecasts.raw",
     "weather.stations.data.raw"
-
 ]
 
 
@@ -73,6 +49,8 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
+logger = logging.getLogger(__name__)
+
 
 # ==========================================
 # Kafka Consumer
@@ -81,23 +59,15 @@ logging.basicConfig(
 def create_consumer():
 
     return KafkaConsumer(
-
         bootstrap_servers=KAFKA_SERVER,
-
         group_id=GROUP_ID,
-
         enable_auto_commit=False,
-
         auto_offset_reset="earliest",
-
         key_deserializer=lambda key:
             key.decode("utf-8") if key else None,
-
         value_deserializer=lambda value:
             json.loads(value.decode("utf-8")),
-
         max_poll_records=BATCH_SIZE
-
     )
 
 
@@ -108,31 +78,34 @@ def create_consumer():
 def main():
 
     connection = None
-    consumer = None
+    kafka_consumer = None
 
     try:
 
         # Connect to PostgreSQL
-        logging.info("Connecting to PostgreSQL...")
+        logger.info("Connecting to PostgreSQL...")
 
         connection = create_db_connection()
 
-        logging.info("PostgreSQL connected successfully")
+        logger.info("PostgreSQL connected successfully.")
 
         # Connect to Kafka
-        logging.info("Connecting to Kafka...")
+        logger.info("Connecting to Kafka...")
 
-        consumer = create_consumer()
+        kafka_consumer = create_consumer()
 
-        consumer.subscribe(TOPICS)
+        kafka_consumer.subscribe(TOPICS)
 
-        logging.info("Raw Consumer started")
-        logging.info("Subscribed to %s topics", len(TOPICS))
+        logger.info("Dynamic Raw Consumer started.")
+        logger.info(
+            "Subscribed to %s Dynamic topics.",
+            len(TOPICS)
+        )
 
         # Processing Loop
         while True:
 
-            records = consumer.poll(
+            records = kafka_consumer.poll(
                 timeout_ms=1000,
                 max_records=BATCH_SIZE
             )
@@ -146,49 +119,55 @@ def main():
             if not messages:
                 continue
 
-            # Save messages to Raw Database
-            attempted = insert_messages(
+            # Load Dynamic messages into PostgreSQL
+            attempted = insert_dynamic_messages(
                 connection,
                 messages
             )
 
-            # Commit Kafka offsets after successful DB transaction
+            # Commit Kafka offsets only after successful DB commit
             offsets = {}
 
             for message in messages:
 
-                topic_partition = message.topic, message.partition
+                topic_partition = (
+                    message.topic,
+                    message.partition
+                )
 
                 offsets.setdefault(
-                topic_partition,
-                message.offset + 1
+                    topic_partition,
+                    message.offset + 1
                 )
 
                 offsets[topic_partition] = max(
-                offsets[topic_partition],
-                message.offset + 1
+                    offsets[topic_partition],
+                    message.offset + 1
                 )
 
             commit_offsets = {
-                TopicPartition(topic, partition): OffsetAndMetadata(offset, "")
+                TopicPartition(topic, partition):
+                    OffsetAndMetadata(offset, "")
                 for (topic, partition), offset in offsets.items()
             }
 
-            consumer.commit(offsets=commit_offsets)
+            kafka_consumer.commit(
+                offsets=commit_offsets
+            )
 
-            logging.info(
-                "Successfully processed batch | Messages: %s",
+            logger.info(
+                "Successfully processed Dynamic batch | Messages: %s",
                 attempted
             )
 
     except KeyboardInterrupt:
 
-        logging.info("Raw Consumer stopped by user")
+        logger.info("Dynamic Raw Consumer stopped by user.")
 
     except Exception:
 
-        logging.exception(
-            "Raw Consumer failed. "
+        logger.exception(
+            "Dynamic Raw Consumer failed. "
             "Uncommitted messages will be reprocessed."
         )
 
@@ -196,13 +175,13 @@ def main():
 
     finally:
 
-        if consumer is not None:
-            consumer.close()
+        if kafka_consumer is not None:
+            kafka_consumer.close()
 
         if connection is not None:
             connection.close()
 
-        logging.info("Connections closed")
+        logger.info("Connections closed.")
 
 
 if __name__ == "__main__":
