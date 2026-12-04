@@ -2,7 +2,11 @@
 import json
 import logging
 
-from kafka import KafkaConsumer, TopicPartition
+from kafka import (
+    KafkaConsumer,
+    KafkaAdminClient,
+    TopicPartition
+)
 from kafka.structs import OffsetAndMetadata
 
 from src.config.settings import KAFKA_BOOTSTRAP_SERVERS
@@ -22,6 +26,8 @@ KAFKA_SERVER = KAFKA_BOOTSTRAP_SERVERS
 GROUP_ID = "digitraffic-raw-loader-v1"
 
 BATCH_SIZE = 500
+
+DELETE_TIMEOUT_MS = 30000
 
 
 # ==========================================
@@ -72,6 +78,121 @@ def create_consumer():
 
 
 # ==========================================
+# Kafka Admin Client
+# ==========================================
+
+def create_admin_client():
+
+    return KafkaAdminClient(
+        bootstrap_servers=KAFKA_SERVER,
+        client_id="digitraffic-raw-cleaner"
+    )
+
+
+# ==========================================
+# Kafka Records Deletion
+# ==========================================
+
+def delete_records_up_to_offsets(
+    admin_client,
+    offsets,
+    reason
+):
+    """
+    Delete Kafka records with offsets smaller than
+    the supplied offsets.
+
+    The supplied offsets must represent messages that
+    have already been committed to PostgreSQL and Kafka.
+    """
+
+    records_to_delete = {
+        topic_partition: offset
+        for topic_partition, offset in offsets.items()
+        if offset is not None and offset > 0
+    }
+
+    if not records_to_delete:
+        return
+
+    results = admin_client.delete_records(
+        records_to_delete,
+        timeout_ms=DELETE_TIMEOUT_MS
+    )
+
+    for topic_partition, requested_offset in records_to_delete.items():
+
+        result = results.get(topic_partition)
+
+        if result is None:
+            raise RuntimeError(
+                f"Missing DeleteRecords response for {topic_partition}"
+            )
+
+        low_watermark = result["low_watermark"]
+
+        logger.info(
+            "Kafka records cleanup | Reason: %s | "
+            "Topic: %s | Partition: %s | "
+            "Requested offset: %s | Low watermark: %s",
+            reason,
+            topic_partition.topic,
+            topic_partition.partition,
+            requested_offset,
+            low_watermark
+        )
+
+
+# ==========================================
+# Startup Recovery
+# ==========================================
+
+def cleanup_previously_committed_records(admin_client):
+    """
+    Recover deletions that may have been interrupted
+    after Kafka offset commit.
+
+    Kafka group offsets are safe deletion boundaries
+    because the application commits them only after
+    PostgreSQL transaction commit.
+    """
+
+    logger.info(
+        "Checking previously committed Kafka offsets..."
+    )
+
+    group_offsets = admin_client.list_group_offsets(
+        GROUP_ID
+    ).get(GROUP_ID, {})
+
+    safe_offsets = {
+        topic_partition: metadata.offset
+        for topic_partition, metadata in group_offsets.items()
+        if topic_partition.topic in TOPICS
+        and metadata.offset is not None
+        and metadata.offset > 0
+    }
+
+    if not safe_offsets:
+
+        logger.info(
+            "No previously committed records require cleanup."
+        )
+
+        return
+
+    delete_records_up_to_offsets(
+        admin_client,
+        safe_offsets,
+        reason="startup recovery"
+    )
+
+    logger.info(
+        "Startup Kafka cleanup completed."
+    )
+
+
+# ==========================================
 # Main
 # ==========================================
 
@@ -79,30 +200,71 @@ def main():
 
     connection = None
     kafka_consumer = None
+    admin_client = None
 
     try:
 
-        # Connect to PostgreSQL
-        logger.info("Connecting to PostgreSQL...")
+        # --------------------------------------
+        # PostgreSQL Connection
+        # --------------------------------------
+
+        logger.info(
+            "Connecting to PostgreSQL..."
+        )
 
         connection = create_db_connection()
 
-        logger.info("PostgreSQL connected successfully.")
+        logger.info(
+            "PostgreSQL connected successfully."
+        )
 
-        # Connect to Kafka
-        logger.info("Connecting to Kafka...")
+        # --------------------------------------
+        # Kafka Admin Connection
+        # --------------------------------------
+
+        logger.info(
+            "Connecting to Kafka Admin Client..."
+        )
+
+        admin_client = create_admin_client()
+
+        logger.info(
+            "Kafka Admin Client connected."
+        )
+
+        # --------------------------------------
+        # Startup Recovery
+        # --------------------------------------
+
+        cleanup_previously_committed_records(
+            admin_client
+        )
+
+        # --------------------------------------
+        # Kafka Consumer Connection
+        # --------------------------------------
+
+        logger.info(
+            "Connecting to Kafka Consumer..."
+        )
 
         kafka_consumer = create_consumer()
 
         kafka_consumer.subscribe(TOPICS)
 
-        logger.info("Dynamic Raw Consumer started.")
+        logger.info(
+            "Dynamic Raw Consumer started."
+        )
+
         logger.info(
             "Subscribed to %s Dynamic topics.",
             len(TOPICS)
         )
 
+        # --------------------------------------
         # Processing Loop
+        # --------------------------------------
+
         while True:
 
             records = kafka_consumer.poll(
@@ -119,56 +281,81 @@ def main():
             if not messages:
                 continue
 
-            # Load Dynamic messages into PostgreSQL
+            # ----------------------------------
+            # Step 1: PostgreSQL Commit
+            # ----------------------------------
+
             attempted = insert_dynamic_messages(
                 connection,
                 messages
             )
 
-            # Commit Kafka offsets only after successful DB commit
+            # ----------------------------------
+            # Step 2: Build Kafka Offsets
+            # ----------------------------------
+
             offsets = {}
 
             for message in messages:
 
-                topic_partition = (
+                topic_partition = TopicPartition(
                     message.topic,
                     message.partition
                 )
 
-                offsets.setdefault(
-                    topic_partition,
-                    message.offset + 1
-                )
+                next_offset = message.offset + 1
 
                 offsets[topic_partition] = max(
-                    offsets[topic_partition],
-                    message.offset + 1
+                    offsets.get(topic_partition, 0),
+                    next_offset
                 )
 
             commit_offsets = {
-                TopicPartition(topic, partition):
-                    OffsetAndMetadata(offset, "")
-                for (topic, partition), offset in offsets.items()
+                topic_partition: OffsetAndMetadata(
+                    offset,
+                    ""
+                )
+                for topic_partition, offset in offsets.items()
             }
+
+            # ----------------------------------
+            # Step 3: Kafka Offset Commit
+            # ----------------------------------
 
             kafka_consumer.commit(
                 offsets=commit_offsets
             )
 
+            # ----------------------------------
+            # Step 4: Delete Processed Records
+            # ----------------------------------
+
+            delete_records_up_to_offsets(
+                admin_client,
+                offsets,
+                reason="batch cleanup"
+            )
+
             logger.info(
-                "Successfully processed Dynamic batch | Messages: %s",
-                attempted
+                "Successfully processed Dynamic batch | "
+                "Messages: %s | Partitions: %s",
+                attempted,
+                len(offsets)
             )
 
     except KeyboardInterrupt:
 
-        logger.info("Dynamic Raw Consumer stopped by user.")
+        logger.info(
+            "Dynamic Raw Consumer stopped by user."
+        )
 
     except Exception:
 
         logger.exception(
             "Dynamic Raw Consumer failed. "
-            "Uncommitted messages will be reprocessed."
+            "Uncommitted records will be reprocessed. "
+            "Previously committed records will be checked "
+            "during startup recovery."
         )
 
         raise
@@ -178,10 +365,15 @@ def main():
         if kafka_consumer is not None:
             kafka_consumer.close()
 
+        if admin_client is not None:
+            admin_client.close()
+
         if connection is not None:
             connection.close()
 
-        logger.info("Connections closed.")
+        logger.info(
+            "Connections closed."
+        )
 
 
 if __name__ == "__main__":
