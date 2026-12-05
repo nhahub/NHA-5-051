@@ -406,30 +406,7 @@ The Dynamic Producer and Kafka Consumer are maintained separately as long-runnin
 
 ## Data Quality and Testing
 
-The project uses both Python automated tests and dbt data-quality tests.
-
-### Python Automated Tests
-
-The prepared `pytest` suite contains **78 passing test cases** across the following areas:
-
-- Kafka string-key and JSON-value serialization.
-- Dynamic API response parsing, GeoJSON / DATEX II extraction, and message-key generation.
-- Dynamic PostgreSQL message validation, batch commit, and rollback behavior.
-- Kafka consumer manual-commit configuration and PostgreSQL-before-Kafka offset ordering.
-- Static endpoint response preparation and dataset splitting.
-- Static snapshot validation, replacement, and rollback behavior.
-- Coordinate conversion and DATEX II coordinate preparation.
-- Airflow schedule and dbt task dependency configuration.
-- dbt project metadata and model inventory checks.
-
-Run the Python suite with:
-
-```bash
-python -m pip install -r requirements-dev.txt
-PYTHONPATH=. pytest -q
-```
-
-Recorded result: **78 passed**. The test suite uses mocks / test shims at external service boundaries where appropriate; it does not write to the deployed Azure services or call live Digitraffic endpoints.
+The project uses dbt data-quality tests.
 
 ### dbt Data Tests
 
