@@ -1,4 +1,13 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='merge',
+    unique_key=[
+        'situation_id',
+        'version',
+        'announcement_index'
+    ]
+) }}
 
 WITH announcement_records AS (
 
@@ -28,6 +37,13 @@ WITH announcement_records AS (
     ) WITH ORDINALITY AS a(value, announcement_ordinality)
 
     WHERE topic = 'traffic.announcements.raw'
+
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 
 ),
 

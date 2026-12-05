@@ -1,4 +1,7 @@
-{{ config(materialized='table') }}
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH working_hours AS (
 
@@ -22,9 +25,18 @@ WITH working_hours AS (
 
     FROM {{ ref('roadwork_working_hours') }}
 
+    {% if is_incremental() %}
+        WHERE raw_message_id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
+
 )
 
 SELECT
+    raw_message_id,
+
     situation_id,
     version,
     announcement_index,
@@ -37,7 +49,6 @@ SELECT
     start_time,
     end_time,
 
-    raw_message_id,
     fetched_at
 
 FROM working_hours

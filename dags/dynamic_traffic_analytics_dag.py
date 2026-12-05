@@ -215,7 +215,7 @@ with DAG(
 
     # Enable the 2-minute schedule after
     # measuring the first successful runs.
-    schedule=None,
+    schedule="*/10 * * * *",
 
     start_date=pendulum.datetime(
         2026, 12, 3, tz="Africa/Cairo"

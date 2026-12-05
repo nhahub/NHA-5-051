@@ -1,4 +1,8 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH restrictions AS (
 
@@ -17,14 +21,22 @@ WITH restrictions AS (
         quantity,
 
         unit,
-        
+
         fetched_at
 
     FROM {{ ref('roadwork_restrictions') }}
 
+    {% if is_incremental() %}
+        WHERE raw_message_id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
+
 )
 
 SELECT
+    r.raw_message_id,
     r.situation_id,
     r.version,
     r.announcement_index,
@@ -38,9 +50,7 @@ SELECT
     d.unit AS standard_unit,
 
     r.quantity,
-    
 
-    r.raw_message_id,
     r.fetched_at
 
 FROM restrictions r

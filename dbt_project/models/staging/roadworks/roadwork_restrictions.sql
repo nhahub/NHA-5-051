@@ -1,7 +1,10 @@
-
-{{ config(materialized='table') }}
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH restriction_records AS (
+
     SELECT
         id AS raw_message_id,
 
@@ -49,25 +52,13 @@ WITH restriction_records AS (
     ) WITH ORDINALITY AS r(value, restriction_ordinality)
 
     WHERE topic = 'traffic.roadworks.raw'
-),
 
-deduplicated AS (
-    SELECT
-        *,
-
-        ROW_NUMBER() OVER (
-            PARTITION BY
-                situation_id,
-                version,
-                announcement_index,
-                phase_index,
-                restriction_index
-            ORDER BY
-                fetched_at DESC,
-                raw_message_id DESC
-        ) AS row_number
-
-    FROM restriction_records
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 )
 
 SELECT
@@ -82,27 +73,26 @@ SELECT
     restriction ->> 'type' AS restriction_type,
 
     restriction -> 'restriction' ->> 'name'
-    AS restriction_name,
+        AS restriction_name,
 
     restriction -> 'restriction' ->> 'description'
-    AS restriction_description,
+        AS restriction_description,
 
     (restriction -> 'restriction' ->> 'quantity')::NUMERIC
-    AS quantity,
+        AS quantity,
 
     restriction -> 'restriction' ->> 'unit'
-    AS unit,
+        AS unit,
 
     (restriction -> 'restriction' -> 'timeAndDuration' ->> 'startTime')
-    ::TIMESTAMPTZ AS restriction_start_time,
+        ::TIMESTAMPTZ AS restriction_start_time,
 
     (restriction -> 'restriction' -> 'timeAndDuration' ->> 'endTime')
-    ::TIMESTAMPTZ AS restriction_end_time,
+        ::TIMESTAMPTZ AS restriction_end_time,
 
     fetched_at,
     kafka_timestamp,
     record_index,
     ingested_at
 
-FROM deduplicated
-WHERE row_number = 1
+FROM restriction_records

@@ -1,4 +1,9 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='merge',
+    unique_key=['situation_id', 'version']
+) }}
 
 WITH announcement_records AS (
 
@@ -46,6 +51,13 @@ WITH announcement_records AS (
 
     WHERE topic = 'traffic.announcements.raw'
 
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
+
 ),
 
 deduplicated AS (
@@ -72,37 +84,70 @@ deduplicated AS (
 
     FROM announcement_records
 
+),
+
+latest_records AS (
+
+    SELECT *
+    FROM deduplicated
+    WHERE row_number = 1
+
 )
 
 SELECT
-    raw_message_id,
+    current_record.raw_message_id,
 
-    feature_type,
+    current_record.feature_type,
 
-    situation_id,
-    version,
+    current_record.situation_id,
+    current_record.version,
 
-    situation_type,
-    traffic_announcement_type,
+    current_record.situation_type,
+    current_record.traffic_announcement_type,
 
-    release_time,
-    version_time,
-    data_updated_time,
+    current_record.release_time,
+    current_record.version_time,
+    current_record.data_updated_time,
 
-    contact,
+    current_record.contact,
 
-    geometry_type,
-    geometry_coordinates,
+    current_record.geometry_type,
+    current_record.geometry_coordinates,
 
-    first_seen_at,
-    last_seen_at,
-    fetch_count,
+    {% if is_incremental() %}
 
-    fetched_at,
-    kafka_timestamp,
-    record_index,
-    ingested_at
+        LEAST(
+            existing.first_seen_at,
+            current_record.first_seen_at
+        ) AS first_seen_at,
 
-FROM deduplicated
+        GREATEST(
+            existing.last_seen_at,
+            current_record.last_seen_at
+        ) AS last_seen_at,
 
-WHERE row_number = 1
+        COALESCE(existing.fetch_count, 0)
+            + current_record.fetch_count AS fetch_count,
+
+    {% else %}
+
+        current_record.first_seen_at,
+        current_record.last_seen_at,
+        current_record.fetch_count,
+
+    {% endif %}
+
+    current_record.fetched_at,
+    current_record.kafka_timestamp,
+    current_record.record_index,
+    current_record.ingested_at
+
+FROM latest_records current_record
+
+{% if is_incremental() %}
+
+LEFT JOIN {{ this }} existing
+    ON current_record.situation_id = existing.situation_id
+    AND current_record.version = existing.version
+
+{% endif %}

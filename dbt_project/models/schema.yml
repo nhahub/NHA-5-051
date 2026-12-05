@@ -50,17 +50,12 @@ models:
           
   - name: fact_weather_measurements
     description: >
-        Fact table containing unique actual weather sensor measurements.
-        One row per weather station, sensor, and measurement timestamp.
-        Repeated snapshots of the same measurement are consolidated into one row,
-        while first_seen_at, last_seen_at, and fetch_count preserve ingestion history.
+      Fact table containing the latest actual weather sensor measurements.
+      One row per weather station and sensor, representing the latest
+      available measurement.
+
     data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - weather_station_key
-              - sensor_key
-              - measured_time
+      - unique_fact_weather_measurements_grain
 
     columns:
       - name: date_key
@@ -73,8 +68,8 @@ models:
 
       - name: weather_station_key
         data_tests:
-          - not_null
-          - relationships:
+         - not_null
+         - relationships:
               arguments:
                 to: ref('dim_weather_station')
                 field: weather_station_key
@@ -84,8 +79,8 @@ models:
           - not_null
           - relationships:
               arguments:
-              to: ref('dim_weather_sensor')
-              field: sensor_key
+                to: ref('dim_weather_sensor')
+                field: sensor_key
 
       - name: measured_time
         data_tests:
@@ -95,31 +90,23 @@ models:
         data_tests:
           - not_null
 
-      - name: first_seen_at
-        data_tests:
-          - not_null
-
-      - name: last_seen_at
-        data_tests:
-          - not_null
-
-      - name: fetch_count
-        data_tests:
-          - not_null
-
       - name: raw_message_id
         data_tests:
           - not_null
 
       - name: fetched_at
         data_tests:
-          - not_null
+         - not_null
 
   - name: fact_maintenance_routes
     description: >
       Fact table containing maintenance route information.
     columns:
       - name: maintenance_id
+        data_tests:
+          - not_null
+
+      - name: raw_message_id
         data_tests:
           - not_null
           - unique
@@ -160,9 +147,6 @@ models:
         data_tests:
           - not_null
 
-      - name: raw_message_id
-        data_tests:
-          - not_null
 
       - name: first_seen_at
         data_tests:
@@ -215,12 +199,13 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - situation_id
-              - version
+              - raw_message_id
               - announcement_index
               - phase_index
-
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
       - name: situation_id
         data_tests:
           - not_null
@@ -293,6 +278,52 @@ models:
       - name: restrictions_liftable
         data_tests:
           - not_null
+
+  - name: fact_roadwork_announcement_features
+    description: "Fact table containing roadwork announcement features across historical snapshots."
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - raw_message_id
+              - announcement_index
+              - feature_index
+
+    columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
+      - name: situation_id
+        data_tests:
+          - not_null
+
+      - name: version
+        data_tests:
+          - not_null
+
+      - name: announcement_index
+        data_tests:
+          - not_null
+
+      - name: feature_index
+        data_tests:
+          - not_null
+
+      - name: name
+        data_tests:
+          - not_null
+
+      - name: quantity
+
+
+      - name: unit
+
+      - name: feature_name_en
+
+      - name: translation_status
+
   - name: fact_roadwork_restrictions
     description: "Fact table containing one row per roadwork restriction within a roadwork phase."
 
@@ -300,13 +331,16 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - situation_id
-              - version
+              - raw_message_id
               - announcement_index
               - phase_index
               - restriction_index
 
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
       - name: situation_id
         data_tests:
           - not_null
@@ -346,8 +380,7 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - situation_id
-              - version
+              - raw_message_id
               - announcement_index
               - phase_index
               - working_hour_index
@@ -410,13 +443,7 @@ models:
     description: "Fact table containing weather forecasts and observations across forecast sections and snapshots."
 
     data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - forecast_section_key
-              - forecast_time
-              - forecast_type
-              - snapshot_time
+      - unique_fact_weather_forecasts_grain
 
     columns:
       - name: forecast_section_key
@@ -584,16 +611,21 @@ models:
   
   - name: fact_datex2_records
     description: "DATEX II situation records combined with their classification details."
+
     columns:
+      - name: raw_message_id
+        tests:
+          - not_null
+
+      - name: record_index
+        tests:
+          - not_null
+
       - name: record_id
         tests:
           - not_null
 
       - name: version
-        tests:
-          - not_null
-
-      - name: raw_message_id
         tests:
           - not_null
 
@@ -640,21 +672,14 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - record_id
-              - version
+              - raw_message_id
+              - record_index
   
   - name: fact_traffic_announcements
     description: >
       Fact table containing traffic announcements.
       One row per situation and version.
 
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - situation_id
-              - version
-
     columns:
       - name: situation_id
         data_tests:
@@ -663,20 +688,15 @@ models:
       - name: version
         data_tests:
           - not_null
+
+    data_tests:
+      - unique_fact_traffic_announcements_grain
 
   - name: fact_traffic_announcement_details
     description: >
       Fact table containing detailed information for each traffic announcement.
       One row per situation, version, and announcement index.
 
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - situation_id
-              - version
-              - announcement_index
-
     columns:
       - name: situation_id
         data_tests:
@@ -684,25 +704,19 @@ models:
 
       - name: version
         data_tests:
-          - not_null
+         - not_null
 
       - name: announcement_index
         data_tests:
           - not_null
 
+    data_tests:
+      - unique_fact_traffic_announcement_details_grain
+
   - name: bridge_traffic_announcement_features
     description: >
-      Bridge table containing features associated with traffic announcement details.
-      One row per situation, version, announcement, and feature index.
-
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - situation_id
-              - version
-              - announcement_index
-              - feature_index
+     Bridge table containing features associated with traffic announcement details.
+     One row per situation, version, announcement, and feature index.
 
     columns:
       - name: situation_id
@@ -720,3 +734,6 @@ models:
       - name: feature_index
         data_tests:
           - not_null
+
+    data_tests:
+      - unique_bridge_traffic_announcement_features_grain

@@ -1,4 +1,14 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='merge',
+    unique_key=[
+        'forecast_section_id',
+        'forecast_time',
+        'forecast_type',
+        'snapshot_time'
+    ]
+) }}
 
 WITH source_records AS (
 
@@ -54,6 +64,15 @@ WITH source_records AS (
 
     WHERE topic = 'weather.forecasts.raw'
 
+    {% if is_incremental() %}
+
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+
+    {% endif %}
+
 ),
 
 deduplicated AS (
@@ -65,6 +84,7 @@ deduplicated AS (
             PARTITION BY
                 forecast_section_id,
                 forecast_time,
+                forecast_type,
                 snapshot_time
             ORDER BY fetched_at DESC, raw_message_id DESC
         ) AS row_number,
@@ -73,49 +93,141 @@ deduplicated AS (
             PARTITION BY
                 forecast_section_id,
                 forecast_time,
+                forecast_type,
                 snapshot_time
-        ) AS first_seen_at,
+        ) AS batch_first_seen_at,
 
         MAX(fetched_at) OVER (
             PARTITION BY
                 forecast_section_id,
                 forecast_time,
+                forecast_type,
                 snapshot_time
-        ) AS last_seen_at,
+        ) AS batch_last_seen_at,
 
         COUNT(*) OVER (
             PARTITION BY
                 forecast_section_id,
                 forecast_time,
+                forecast_type,
                 snapshot_time
-        ) AS fetch_count
+        ) AS batch_fetch_count
 
     FROM source_records
 
+),
+
+latest_records AS (
+
+    SELECT
+        raw_message_id,
+        forecast_section_id,
+        section_updated_time,
+        forecast_time,
+        forecast_type,
+        forecast_name,
+        daylight,
+        road_temperature,
+        temperature,
+        wind_speed,
+        wind_direction,
+        overall_road_condition,
+        weather_symbol,
+        reliability,
+        forecast_condition_reason,
+        forecast_updated_time,
+        snapshot_time,
+        batch_first_seen_at,
+        batch_last_seen_at,
+        batch_fetch_count
+
+    FROM deduplicated
+
+    WHERE row_number = 1
+
 )
 
-SELECT
-    raw_message_id,
-    forecast_section_id,
-    section_updated_time,
-    forecast_time,
-    forecast_type,
-    forecast_name,
-    daylight,
-    road_temperature,
-    temperature,
-    wind_speed,
-    wind_direction,
-    overall_road_condition,
-    weather_symbol,
-    reliability,
-    forecast_condition_reason,
-    forecast_updated_time,
-    snapshot_time,
-    first_seen_at,
-    last_seen_at,
-    fetch_count
+{% if is_incremental() %}
 
-FROM deduplicated
+, final AS (
 
-WHERE row_number = 1
+    SELECT
+        source.raw_message_id,
+        source.forecast_section_id,
+        source.section_updated_time,
+        source.forecast_time,
+        source.forecast_type,
+        source.forecast_name,
+        source.daylight,
+        source.road_temperature,
+        source.temperature,
+        source.wind_speed,
+        source.wind_direction,
+        source.overall_road_condition,
+        source.weather_symbol,
+        source.reliability,
+        source.forecast_condition_reason,
+        source.forecast_updated_time,
+        source.snapshot_time,
+
+        CASE
+            WHEN existing.first_seen_at IS NULL
+                THEN source.batch_first_seen_at
+            ELSE LEAST(
+                existing.first_seen_at,
+                source.batch_first_seen_at
+            )
+        END AS first_seen_at,
+
+        GREATEST(
+            existing.last_seen_at,
+            source.batch_last_seen_at
+        ) AS last_seen_at,
+
+        COALESCE(existing.fetch_count, 0)
+            + source.batch_fetch_count AS fetch_count
+
+    FROM latest_records AS source
+
+    LEFT JOIN {{ this }} AS existing
+        ON  source.forecast_section_id = existing.forecast_section_id
+        AND source.forecast_time = existing.forecast_time
+        AND source.forecast_type = existing.forecast_type
+        AND source.snapshot_time = existing.snapshot_time
+
+)
+
+{% else %}
+
+, final AS (
+
+    SELECT
+        raw_message_id,
+        forecast_section_id,
+        section_updated_time,
+        forecast_time,
+        forecast_type,
+        forecast_name,
+        daylight,
+        road_temperature,
+        temperature,
+        wind_speed,
+        wind_direction,
+        overall_road_condition,
+        weather_symbol,
+        reliability,
+        forecast_condition_reason,
+        forecast_updated_time,
+        snapshot_time,
+        batch_first_seen_at AS first_seen_at,
+        batch_last_seen_at AS last_seen_at,
+        batch_fetch_count AS fetch_count
+
+    FROM latest_records
+
+)
+
+{% endif %}
+
+SELECT *
+FROM final

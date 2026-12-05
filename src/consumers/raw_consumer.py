@@ -93,6 +93,7 @@ def create_admin_client():
 # Kafka Records Deletion
 # ==========================================
 
+
 def delete_records_up_to_offsets(
     admin_client,
     offsets,
@@ -102,8 +103,8 @@ def delete_records_up_to_offsets(
     Delete Kafka records with offsets smaller than
     the supplied offsets.
 
-    The supplied offsets must represent messages that
-    have already been committed to PostgreSQL and Kafka.
+    Offsets must already be committed in PostgreSQL
+    and Kafka.
     """
 
     records_to_delete = {
@@ -129,11 +130,34 @@ def delete_records_up_to_offsets(
                 f"Missing DeleteRecords response for {topic_partition}"
             )
 
-        low_watermark = result["low_watermark"]
+        error_code = result.get("error_code")
+
+        if error_code != 0:
+            raise RuntimeError(
+                f"Kafka DeleteRecords failed | "
+                f"Topic: {topic_partition.topic} | "
+                f"Partition: {topic_partition.partition} | "
+                f"Error code: {error_code}"
+            )
+
+        low_watermark = result.get("low_watermark")
+
+        if low_watermark is None:
+            raise RuntimeError(
+                f"Missing low_watermark for {topic_partition}"
+            )
+
+        if low_watermark < requested_offset:
+            raise RuntimeError(
+                f"Kafka deletion incomplete | "
+                f"Topic: {topic_partition.topic} | "
+                f"Requested: {requested_offset} | "
+                f"Actual: {low_watermark}"
+            )
 
         logger.info(
-            "Kafka records cleanup | Reason: %s | "
-            "Topic: %s | Partition: %s | "
+            "Kafka records cleanup successful | "
+            "Reason: %s | Topic: %s | Partition: %s | "
             "Requested offset: %s | Low watermark: %s",
             reason,
             topic_partition.topic,

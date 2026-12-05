@@ -21,25 +21,29 @@ models:
 
   - name: maintenance_routes
     columns:
-      - name: maintenance_id
+      - name: raw_message_id
         tests:
           - not_null
           - unique
 
+      - name: maintenance_id
+        tests:
+          - not_null
+
+ 
   - name: traffic_roadworks
     columns:
+      - name: raw_message_id
+        tests:
+          - not_null
+          - unique
       - name: situation_id
         tests:
           - not_null
       - name: version
         tests:
           - not_null
-  - name: tms_sensors
-    columns:
-      - name: id
-        data_tests:
-          - not_null
-          - unique
+
   - name: maintenance_tasks
     columns:
       - name: id
@@ -92,50 +96,76 @@ models:
         data_tests:
           - not_null
 
+    data_tests:
+      - unique_traffic_announcement_grain
+
   - name: datex2_record_details
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
+      - name: record_index
+        data_tests:
+          - not_null
+
       - name: record_id
         data_tests:
           - not_null
+
       - name: version
         data_tests:
           - not_null
+
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - record_id
-              - version
+              - raw_message_id
+              - record_index
 
+  
   - name: datex2_situation_records
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
+      - name: record_index
+        data_tests:
+          - not_null
+
       - name: record_id
         data_tests:
           - not_null
+
       - name: version
         data_tests:
           - not_null
+
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - record_id
-              - version
+              - raw_message_id
+              - record_index
 
+ 
   - name: datex2_record_locations
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+          - unique
+
       - name: record_id
         data_tests:
           - not_null
+
       - name: version
         data_tests:
           - not_null
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - record_id
-              - version
+
 
   - name: maintenance_route_tasks
     columns:
@@ -154,8 +184,13 @@ models:
               - maintenance_id
               - task_index
 
+
   - name: roadwork_announcement_features
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
       - name: situation_id
         data_tests:
           - not_null
@@ -176,35 +211,16 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - situation_id
-              - version
+              - raw_message_id
               - announcement_index
               - feature_index
 
-  - name: roadwork_announcements
-    columns:
-      - name: situation_id
-        data_tests:
-          - not_null
-
-      - name: version
-        data_tests:
-          - not_null
-
-      - name: announcement_index
-        data_tests:
-          - not_null
-
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - situation_id
-              - version
-              - announcement_index
-
   - name: roadwork_phases
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
       - name: situation_id
         data_tests:
           - not_null
@@ -225,12 +241,15 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - situation_id
-              - version
+              - raw_message_id
               - announcement_index
               - phase_index
   - name: roadwork_restrictions
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
       - name: situation_id
         data_tests:
           - not_null
@@ -255,30 +274,28 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - situation_id
-              - version
+              - raw_message_id
               - announcement_index
               - phase_index
               - restriction_index
 
   - name: roadwork_work_types
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
       - name: situation_id
         data_tests:
           - not_null
-
       - name: version
         data_tests:
           - not_null
-
       - name: announcement_index
         data_tests:
           - not_null
-
       - name: phase_index
         data_tests:
           - not_null
-
       - name: work_type_index
         data_tests:
           - not_null
@@ -287,14 +304,17 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - situation_id
-              - version
+              - raw_message_id
               - announcement_index
               - phase_index
               - work_type_index
 
   - name: roadwork_working_hours
     columns:
+      - name: raw_message_id
+        data_tests:
+          - not_null
+
       - name: situation_id
         data_tests:
           - not_null
@@ -319,8 +339,7 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - situation_id
-              - version
+              - raw_message_id
               - announcement_index
               - phase_index
               - working_hour_index
@@ -332,6 +351,7 @@ models:
           - not_null
           - unique
 
+  
   - name: traffic_announcement_details
     columns:
       - name: situation_id
@@ -347,12 +367,9 @@ models:
           - not_null
 
     data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - situation_id
-              - version
-              - announcement_index
+      - unique_traffic_announcement_details_grain
+
+  
   
   - name: traffic_announcement_features
     columns:
@@ -373,13 +390,8 @@ models:
           - not_null
 
     data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - situation_id
-              - version
-              - announcement_index
-              - feature_index
+      - unique_traffic_announcement_features_grain
+
 
   - name: variable_sign_codes
     columns:

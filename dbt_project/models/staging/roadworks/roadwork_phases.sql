@@ -1,7 +1,10 @@
-
-{{ config(materialized='table') }}
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH phase_records AS (
+
     SELECT
         id AS raw_message_id,
 
@@ -38,24 +41,13 @@ WITH phase_records AS (
     ) WITH ORDINALITY AS p(value, phase_ordinality)
 
     WHERE topic = 'traffic.roadworks.raw'
-),
 
-deduplicated AS (
-    SELECT
-        *,
-
-        ROW_NUMBER() OVER (
-            PARTITION BY
-                situation_id,
-                version,
-                announcement_index,
-                phase_index
-            ORDER BY
-                fetched_at DESC,
-                raw_message_id DESC
-        ) AS row_number
-
-    FROM phase_records
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 )
 
 SELECT
@@ -91,7 +83,7 @@ SELECT
         AS location_table_version,
 
     phase -> 'locationDetails'
-    AS location_details,
+        AS location_details,
 
     phase -> 'location' ->> 'direction'
         AS road_direction,
@@ -101,5 +93,4 @@ SELECT
     record_index,
     ingested_at
 
-FROM deduplicated
-WHERE row_number = 1
+FROM phase_records

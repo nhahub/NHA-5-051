@@ -1,4 +1,7 @@
-{{ config(materialized='table') }}
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH maintenance AS (
 
@@ -22,6 +25,15 @@ WITH maintenance AS (
         )::INTEGER AS created_date_key
 
     FROM {{ ref('maintenance_routes') }} AS m
+
+    {% if is_incremental() %}
+
+        WHERE m.raw_message_id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+
+    {% endif %}
 
 )
 

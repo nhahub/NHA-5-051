@@ -1,4 +1,8 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH source_records AS (
 
@@ -17,19 +21,12 @@ WITH source_records AS (
 
     WHERE topic = 'traffic.datex2.raw'
 
-),
-
-deduplicated AS (
-
-    SELECT
-        *,
-
-        ROW_NUMBER() OVER (
-            PARTITION BY record_id, version
-            ORDER BY fetched_at DESC, raw_message_id DESC
-        ) AS row_number
-
-    FROM source_records
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 
 ),
 
@@ -42,7 +39,6 @@ locations AS (
 
         location_reference ->> '@xsi:type' AS location_type,
 
-        -- PointLocation: Original EPSG:3067 coordinates
         (
             location_reference
                 -> 'loc:pointByCoordinates'
@@ -63,7 +59,6 @@ locations AS (
                 ->> 'loc:bearing'
         )::DOUBLE PRECISION AS bearing,
 
-        -- Alert-C reference
         location_reference
             -> 'loc:alertCLinear'
             ->> 'loc:alertCLocationCountryCode'
@@ -91,7 +86,6 @@ locations AS (
             ->> 'loc:alertCAffectedDirection'
             AS affected_direction,
 
-        -- Primary point
         location_reference
             -> 'loc:alertCLinear'
             -> 'loc:alertCMethod4PrimaryPointLocation'
@@ -107,7 +101,6 @@ locations AS (
                 ->> 'loc:offsetDistance'
         )::DOUBLE PRECISION AS primary_offset_distance,
 
-        -- Secondary point
         location_reference
             -> 'loc:alertCLinear'
             -> 'loc:alertCMethod4SecondaryPointLocation'
@@ -123,7 +116,6 @@ locations AS (
                 ->> 'loc:offsetDistance'
         )::DOUBLE PRECISION AS secondary_offset_distance,
 
-        -- Road information
         COALESCE(
             location_reference
                 -> 'loc:supplementaryPositionalDescription'
@@ -148,12 +140,11 @@ locations AS (
                 ->> 'loc:roadName'
         ) AS road_name,
 
-        -- Preserve original source JSON
-        location_reference AS original_location_reference
+        location_reference AS original_location_reference,
 
-    FROM deduplicated
+        fetched_at
 
-    WHERE row_number = 1
+    FROM source_records
 
 )
 

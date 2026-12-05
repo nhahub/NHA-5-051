@@ -1,4 +1,14 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='merge',
+    unique_key=[
+        'situation_id',
+        'version',
+        'announcement_index',
+        'feature_index'
+    ]
+) }}
 
 WITH feature_records AS (
     SELECT
@@ -27,6 +37,13 @@ WITH feature_records AS (
     ) WITH ORDINALITY AS f(value, feature_ordinality)
 
     WHERE topic = 'traffic.announcements.raw'
+
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 ),
 
 deduplicated AS (
@@ -38,7 +55,9 @@ deduplicated AS (
                 version,
                 announcement_index,
                 feature_index
-            ORDER BY fetched_at DESC, raw_message_id DESC
+            ORDER BY
+                fetched_at DESC,
+                raw_message_id DESC
         ) AS row_number
 
     FROM feature_records

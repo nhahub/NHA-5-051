@@ -1,10 +1,20 @@
 
-{{ config(materialized='table') }}
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH situation_records AS (
 
     SELECT *
     FROM {{ ref('datex2_situation_records') }}
+
+    {% if is_incremental() %}
+        WHERE raw_message_id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 
 ),
 
@@ -18,6 +28,7 @@ record_details AS (
 record_locations AS (
 
     SELECT
+        raw_message_id,
         record_id,
         version,
         location_type,
@@ -39,6 +50,7 @@ record_locations AS (
 location_coordinates AS (
 
     SELECT
+        raw_message_id,
         record_id,
         version,
         longitude,
@@ -54,6 +66,7 @@ joined AS (
         s.version,
         s.situation_id,
         s.raw_message_id,
+        s.record_index,
 
         s.record_type,
 
@@ -95,27 +108,25 @@ joined AS (
         coordinates.longitude,
         coordinates.latitude,
 
-        s.first_seen_at,
-        s.last_seen_at,
-        s.fetch_count,
         s.fetched_at,
         s.kafka_timestamp,
-        s.record_index,
         s.ingested_at
 
     FROM situation_records s
 
     INNER JOIN record_details d
-        ON s.record_id = d.record_id
-       AND s.version = d.version
+        ON s.raw_message_id = d.raw_message_id
+        AND s.record_index = d.record_index
 
     LEFT JOIN record_locations locations
-        ON s.record_id = locations.record_id
-       AND s.version = locations.version
+        ON s.raw_message_id = locations.raw_message_id
+        AND s.record_id = locations.record_id
+        AND s.version = locations.version
 
     LEFT JOIN location_coordinates coordinates
-        ON s.record_id = coordinates.record_id
-       AND s.version = coordinates.version
+        ON s.raw_message_id = coordinates.raw_message_id
+        AND s.record_id = coordinates.record_id
+        AND s.version = coordinates.version
 
 ),
 

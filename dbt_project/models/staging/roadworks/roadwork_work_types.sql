@@ -1,5 +1,8 @@
 
-{{ config(materialized='table') }}
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH work_type_records AS (
     SELECT
@@ -49,25 +52,13 @@ WITH work_type_records AS (
     ) WITH ORDINALITY AS w(value, work_type_ordinality)
 
     WHERE topic = 'traffic.roadworks.raw'
-),
 
-deduplicated AS (
-    SELECT
-        *,
-
-        ROW_NUMBER() OVER (
-            PARTITION BY
-                situation_id,
-                version,
-                announcement_index,
-                phase_index,
-                work_type_index
-            ORDER BY
-                fetched_at DESC,
-                raw_message_id DESC
-        ) AS row_number
-
-    FROM work_type_records
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 )
 
 SELECT
@@ -88,5 +79,4 @@ SELECT
     record_index,
     ingested_at
 
-FROM deduplicated
-WHERE row_number = 1
+FROM work_type_records

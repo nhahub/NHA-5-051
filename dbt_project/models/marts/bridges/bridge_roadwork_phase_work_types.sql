@@ -1,5 +1,28 @@
 {{ config(materialized='table') }}
 
+WITH latest_work_types AS (
+    SELECT
+        *,
+        ROW_NUMBER() OVER (
+            PARTITION BY
+                situation_id,
+                version,
+                announcement_index,
+                phase_index,
+                work_type_index
+            ORDER BY
+                fetched_at DESC,
+                raw_message_id DESC
+        ) AS rn
+    FROM {{ ref('roadwork_work_types') }}
+),
+
+current_work_types AS (
+    SELECT *
+    FROM latest_work_types
+    WHERE rn = 1
+)
+
 SELECT
     wt.situation_id,
     wt.version,
@@ -14,7 +37,7 @@ SELECT
     wt.raw_message_id,
     wt.fetched_at
 
-FROM {{ ref('roadwork_work_types') }} AS wt
+FROM current_work_types AS wt
 
 LEFT JOIN {{ ref('roadwork_work_type_translations') }} AS tr
     ON LOWER(TRIM(wt.work_type))
@@ -22,3 +45,5 @@ LEFT JOIN {{ ref('roadwork_work_type_translations') }} AS tr
 
     AND LOWER(TRIM(COALESCE(wt.description, '')))
         = LOWER(TRIM(COALESCE(tr.description_fi, '')))
+
+WHERE wt.rn = 1

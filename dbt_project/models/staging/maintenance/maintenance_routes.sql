@@ -1,4 +1,8 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH source_records AS (
 
@@ -47,31 +51,14 @@ WITH source_records AS (
 
     WHERE topic = 'maintenance.routes.latest.raw'
 
-),
+    {% if is_incremental() %}
 
-deduplicated AS (
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
 
-    SELECT
-        *,
-
-        ROW_NUMBER() OVER (
-            PARTITION BY maintenance_id
-            ORDER BY fetched_at DESC, raw_message_id DESC
-        ) AS row_number,
-
-        MIN(fetched_at) OVER (
-            PARTITION BY maintenance_id
-        ) AS first_seen_at,
-
-        MAX(fetched_at) OVER (
-            PARTITION BY maintenance_id
-        ) AS last_seen_at,
-
-        COUNT(*) OVER (
-            PARTITION BY maintenance_id
-        ) AS fetch_count
-
-    FROM source_records
+    {% endif %}
 
 )
 
@@ -89,10 +76,10 @@ SELECT
     longitude,
     latitude,
     altitude,
-    first_seen_at,
-    last_seen_at,
-    fetch_count
+    fetched_at,
 
-FROM deduplicated
+    fetched_at AS first_seen_at,
+    fetched_at AS last_seen_at,
+    1::BIGINT AS fetch_count
 
-WHERE row_number = 1
+FROM source_records

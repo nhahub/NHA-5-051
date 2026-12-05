@@ -1,15 +1,27 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH phases AS (
 
     SELECT *
     FROM {{ ref('roadwork_phases') }}
 
+    {% if is_incremental() %}
+        WHERE raw_message_id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
+
 ),
 
 announcements AS (
 
     SELECT
+        raw_message_id,
         situation_id,
         version,
         announcement_index,
@@ -28,6 +40,7 @@ announcements AS (
 roadworks_geometry AS (
 
     SELECT
+        raw_message_id,
         situation_id,
         version,
         geometry_type,
@@ -41,6 +54,7 @@ joined AS (
 
     SELECT
         -- Grain
+        p.raw_message_id,
         p.situation_id,
         p.version,
         p.announcement_index,
@@ -77,18 +91,19 @@ joined AS (
         a.sender AS announcement_sender,
 
         -- Lineage
-        p.raw_message_id,
         p.fetched_at
 
     FROM phases p
 
     LEFT JOIN announcements a
-        ON  p.situation_id = a.situation_id
+        ON  p.raw_message_id = a.raw_message_id
+        AND p.situation_id = a.situation_id
         AND p.version = a.version
         AND p.announcement_index = a.announcement_index
 
     LEFT JOIN roadworks_geometry rg
-        ON  p.situation_id = rg.situation_id
+        ON  p.raw_message_id = rg.raw_message_id
+        AND p.situation_id = rg.situation_id
         AND p.version = rg.version
 
 )

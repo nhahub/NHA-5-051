@@ -1,4 +1,8 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH feature_records AS (
     SELECT
@@ -37,21 +41,13 @@ WITH feature_records AS (
     ) WITH ORDINALITY AS f(value, feature_ordinality)
 
     WHERE topic = 'traffic.roadworks.raw'
-),
 
-deduplicated AS (
-    SELECT
-        *,
-        ROW_NUMBER() OVER (
-            PARTITION BY
-                situation_id,
-                version,
-                announcement_index,
-                feature_index
-            ORDER BY fetched_at DESC, raw_message_id DESC
-        ) AS row_number
-
-    FROM feature_records
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 ),
 
 source_data AS (
@@ -71,8 +67,7 @@ source_data AS (
         record_index,
         ingested_at
 
-    FROM deduplicated
-    WHERE row_number = 1
+    FROM feature_records
 ),
 
 normalized AS (
@@ -110,6 +105,7 @@ phrase_matching AS (
 
 word_tokens AS (
     SELECT
+        p.raw_message_id,
         p.situation_id,
         p.version,
         p.announcement_index,
@@ -140,6 +136,7 @@ word_tokens AS (
 
 word_matching AS (
     SELECT
+        t.raw_message_id,
         t.situation_id,
         t.version,
         t.announcement_index,
@@ -174,6 +171,7 @@ word_matching AS (
 
 word_translation AS (
     SELECT
+        raw_message_id,
         situation_id,
         version,
         announcement_index,
@@ -190,6 +188,7 @@ word_translation AS (
     FROM word_matching
 
     GROUP BY
+        raw_message_id,
         situation_id,
         version,
         announcement_index,
@@ -234,7 +233,8 @@ SELECT
 FROM phrase_matching p
 
 LEFT JOIN word_translation w
-    ON p.situation_id = w.situation_id
+    ON p.raw_message_id = w.raw_message_id
+    AND p.situation_id = w.situation_id
     AND p.version = w.version
     AND p.announcement_index = w.announcement_index
     AND p.feature_index = w.feature_index

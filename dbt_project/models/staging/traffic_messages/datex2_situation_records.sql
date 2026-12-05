@@ -1,4 +1,8 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH source_records AS (
 
@@ -54,61 +58,14 @@ WITH source_records AS (
 
     WHERE topic = 'traffic.datex2.raw'
 
-),
-
-deduplicated AS (
-
-    SELECT
-        *,
-
-        ROW_NUMBER() OVER (
-            PARTITION BY record_id, version
-            ORDER BY fetched_at DESC, raw_message_id DESC
-        ) AS row_number,
-
-        MIN(fetched_at) OVER (
-            PARTITION BY record_id, version
-        ) AS first_seen_at,
-
-        MAX(fetched_at) OVER (
-            PARTITION BY record_id, version
-        ) AS last_seen_at,
-
-        COUNT(*) OVER (
-            PARTITION BY record_id, version
-        ) AS fetch_count
-
-    FROM source_records
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 
 )
 
-SELECT
-    raw_message_id,
-    situation_id,
-    record_id,
-    version,
-    record_type,
-
-    probability_of_occurrence,
-    safety_related_message,
-
-    creation_time,
-    version_time,
-    first_supplier_version_time,
-
-    validity_status,
-    overall_start_time,
-    overall_end_time,
-
-    first_seen_at,
-    last_seen_at,
-    fetch_count,
-
-    fetched_at,
-    kafka_timestamp,
-    record_index,
-    ingested_at
-
-FROM deduplicated
-
-WHERE row_number = 1
+SELECT *
+FROM source_records

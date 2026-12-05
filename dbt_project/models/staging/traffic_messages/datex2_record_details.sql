@@ -1,9 +1,14 @@
-{{ config(materialized='table') }}
+
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
 
 WITH source_records AS (
 
     SELECT
         id AS raw_message_id,
+        record_index,
 
         data -> 'data' ->> '@id' AS record_id,
 
@@ -44,24 +49,18 @@ WITH source_records AS (
 
     WHERE topic = 'traffic.datex2.raw'
 
-),
-
-deduplicated AS (
-
-    SELECT
-        *,
-
-        ROW_NUMBER() OVER (
-            PARTITION BY record_id, version
-            ORDER BY fetched_at DESC, raw_message_id DESC
-        ) AS row_number
-
-    FROM source_records
+    {% if is_incremental() %}
+        AND id > (
+            SELECT COALESCE(MAX(raw_message_id), 0)
+            FROM {{ this }}
+        )
+    {% endif %}
 
 )
 
 SELECT
     raw_message_id,
+    record_index,
     record_id,
     version,
     record_type,
@@ -74,8 +73,8 @@ SELECT
     road_or_carriageway_or_lane_management_type,
     compliance_option,
     vehicle_obstruction_type,
-    weather_related_road_condition_type
+    weather_related_road_condition_type,
 
-FROM deduplicated
+    fetched_at
 
-WHERE row_number = 1
+FROM source_records
